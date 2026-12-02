@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GATE Prep: syllabus, papers and formula notes | Ananth B.Tech Hub</title>
+  <meta name="description" content="GATE Prep for ECE, CSE, ME and EE: syllabus by branch with progress tracking, previous year papers, and formula notes you can download as a PDF.">
+  <meta name="theme-color" content="#f3f6f9">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./gate.css">
+  <script>try{if(JSON.parse(localStorage.getItem('ananth_btech_theme_v3'))==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" data-page-link="home" class="brand-link">
+        <img src="./favicon.png" alt="" width="34" height="34">
+        <span class="brand-name">Ananth B.Tech Hub<small>by Ananth E Tech</small></span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="Main">
+        <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
+        <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
+        <a href="./gate.html" data-page-link="gate" class="nav-link active" aria-current="page">GATE Prep</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="quickJumpBtn" type="button" class="icon-btn" aria-label="Search the hub"><span class="label">Search</span><span class="kbd-hint">/</span></button>
+        <button id="themeToggleBtn" type="button" class="icon-btn">Dark</button>
+        <button id="menuBtn" type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>GATE Prep for your branch</h1>
+        <p class="section-desc">Pick your branch to see its syllabus, tick topics as you finish them, and download formula notes as a PDF. Your ticks are saved on this device.</p>
+        <div class="gate-branches" role="tablist" aria-label="GATE branch" id="branchTabs"></div>
+      </div>
+    </section>
+
+    <div id="gateRoot">
+      <section id="syllabus" class="section band" aria-labelledby="syllabusTitle">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="syllabusTitle">Syllabus</h2>
+              <p class="section-desc" id="branchSummary"></p>
+            </div>
+            <div class="gate-total" aria-live="polite">
+              <div class="gate-total-num" id="branchPct">0%</div>
+              <div class="gate-total-label" id="branchCount">0 of 0 topics done</div>
+              <div class="progress-track"><div class="progress-fill" id="branchBar"></div></div>
+            </div>
+          </div>
+          <p class="explain-strip gate-notice" id="verifyNotice"><span class="explain-badge">Note</span><span>This syllabus is being checked against the official GATE brochure. Treat topics and marks as a guide until then.</span></p>
+          <div class="gate-subjects" id="subjectList"></div>
+          <div class="filter-row gate-reset"><button type="button" class="btn-outline btn-sm" id="resetBranchBtn">Clear ticks for this branch</button></div>
+        </div>
+      </section>
+
+      <section id="papers" class="section" aria-labelledby="papersTitle">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="papersTitle">Previous year papers</h2>
+              <p class="section-desc">Question papers and answer keys, year by year. Direct links for each paper are being verified.</p>
+            </div>
+          </div>
+          <div class="grid-2 gate-papers">
+            <div class="panel">
+              <h3 class="gate-h3">Official GATE archive</h3>
+              <p class="gate-p">The GATE 2026 site from IIT Guwahati offers papers and answer keys from 2007 to 2025, as a bulk download or year by year.</p>
+              <a class="btn-primary" href="https://gate2026.iitg.ac.in/download.html" target="_blank" rel="noopener noreferrer">Open the official downloads page ↗</a>
+            </div>
+            <div class="panel">
+              <table class="gate-table">
+                <caption class="sr-only">Previous year papers</caption>
+                <thead><tr><th scope="col">Year</th><th scope="col">Question paper</th><th scope="col">Answer key</th></tr></thead>
+                <tbody id="papersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="notes" class="section band" aria-labelledby="notesTitle">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="notesTitle">Formulas and short notes</h2>
+              <p class="section-desc">A starter set of formulas for your branch. Full topic-by-topic notes are being prepared.</p>
+            </div>
+            <button type="button" class="btn-primary" id="printBranchBtn">Download branch notes (PDF)</button>
+          </div>
+          <div class="gate-notes" id="notesList"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="printDoc" class="print-doc" aria-hidden="true"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Ananth B.Tech Hub</strong>
+        <p>Free courses, labs and exam prep for B.Tech students. Curated by Mane Ram Naren at Ananth E Tech.</p>
+      </div>
+      <nav class="filter-row" aria-label="Footer">
+        <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
+        <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
+        <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
+        <a href="https://mramnaren2511-blip.github.io/" target="_blank" rel="noopener noreferrer" class="nav-link">Ananth E Tech ↗</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+  <script src="./gate.js"></script>
+</body>
+</html>

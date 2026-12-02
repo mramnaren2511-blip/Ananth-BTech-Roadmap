@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Labs: logic gates, bits and resistors | Ananth B.Tech Hub</title>
+  <meta name="description" content="Three Basic Labs that run in your browser: logic gates with a live truth table, an 8-bit register with bitwise operations, and a resistor colour code with Ohm's law and power.">
+  <meta name="theme-color" content="#f3f6f9">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./labs.css">
+  <script>try{if(JSON.parse(localStorage.getItem('ananth_btech_theme_v3'))==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" data-page-link="home" class="brand-link">
+        <img src="./favicon.png" alt="" width="34" height="34">
+        <span class="brand-name">Ananth B.Tech Hub<small>by Ananth E Tech</small></span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="Main">
+        <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
+        <a href="./labs.html" data-page-link="labs" class="nav-link active" aria-current="page">Basic Labs</a>
+        <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
+        <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="quickJumpBtn" type="button" class="icon-btn" aria-label="Search the hub"><span class="label">Search</span><span class="kbd-hint">/</span></button>
+        <button id="themeToggleBtn" type="button" class="icon-btn">Dark</button>
+        <button id="menuBtn" type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="labsWorkbenchRoot">
+      <section class="page-head">
+        <div class="container">
+          <h1>Basic Labs</h1>
+          <p class="section-desc">Three small benches that run in your browser with no internet needed. Flip a switch or a bit and watch the result change straight away.</p>
+        </div>
+      </section>
+
+      <section class="lab-section">
+        <div class="container">
+          <div class="lab-tabs" role="tablist" aria-label="Choose a lab">
+            <button type="button" role="tab" id="tab-logic" aria-controls="panel-logic" aria-selected="true" data-lab-tab="logic" class="lab-tab active">
+              <span class="lab-tab-num">Lab 1</span>
+              <span class="lab-tab-title">Logic gates and truth tables</span>
+            </button>
+            <button type="button" role="tab" id="tab-bitwise" aria-controls="panel-bitwise" aria-selected="false" tabindex="-1" data-lab-tab="bitwise" class="lab-tab">
+              <span class="lab-tab-num">Lab 2</span>
+              <span class="lab-tab-title">8-bit register and bitwise operations</span>
+            </button>
+            <button type="button" role="tab" id="tab-hardware" aria-controls="panel-hardware" aria-selected="false" tabindex="-1" data-lab-tab="hardware" class="lab-tab">
+              <span class="lab-tab-num">Lab 3</span>
+              <span class="lab-tab-title">Resistor colour code and Ohm's law</span>
+            </button>
+          </div>
+
+          <!-- Lab 1: digital logic -->
+          <section data-lab-panel="logic" id="panel-logic" role="tabpanel" aria-labelledby="tab-logic" class="lab-panel">
+            <div class="bench">
+              <div class="bench-controls">
+                <div class="bench-step">
+                  <h2 class="wb-label">Choose a gate</h2>
+                  <div id="logicGateBtns" class="filter-row gate-row" role="group" aria-label="Logic gate"></div>
+                </div>
+                <div class="bench-step">
+                  <h2 class="wb-label">Set the inputs</h2>
+                  <div class="switch-grid">
+                    <button id="switchA" type="button" class="tactile-switch is-high" aria-pressed="true">
+                      <span class="switch-name">Input A</span>
+                      <span id="switchAVal" class="switch-val">1</span>
+                    </button>
+                    <button id="switchB" type="button" class="tactile-switch is-high" aria-pressed="true">
+                      <span class="switch-name">Input B</span>
+                      <span id="switchBVal" class="switch-val">1</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="bench-step">
+                  <h2 class="wb-label">Try an example</h2>
+                  <div class="filter-row">
+                    <button type="button" data-logic-preset="and" class="btn-outline btn-sm">AND with both inputs on</button>
+                    <button type="button" data-logic-preset="xor" class="btn-outline btn-sm">XOR with different inputs</button>
+                    <button type="button" data-logic-preset="nand" class="btn-outline btn-sm">NAND with both inputs on</button>
+                    <button type="button" data-logic-preset="not" class="btn-outline btn-sm">NOT inverter</button>
+                    <button type="button" data-logic-preset="reset" class="btn-outline btn-sm">Reset the bench</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bench-scope">
+                <div class="scope-head">
+                  <h2 class="wb-label">Circuit</h2>
+                  <div id="logicLedBox" class="led-box is-high" role="status">
+                    <span class="led-square" aria-hidden="true"></span>
+                    <span id="logicLedText">Output is high (1)</span>
+                  </div>
+                </div>
+                <div id="logicSvgWrap" class="scope-screen"></div>
+                <div class="scope-legend" aria-hidden="true"><span class="hi">High (1, 5 V)</span><span class="lo">Low (0, 0 V)</span></div>
+                <h2 class="wb-label">Truth table</h2>
+                <table class="truth-table">
+                  <caption class="sr-only">Truth table for the selected gate. The current input row is highlighted.</caption>
+                  <thead>
+                    <tr><th scope="col">A</th><th scope="col" id="ttHeadB">B</th><th scope="col">Output</th></tr>
+                  </thead>
+                  <tbody id="logicTruthBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="explain-strip" aria-live="polite">
+              <span class="explain-badge">What happened</span>
+              <span id="logicExplainText"></span>
+            </div>
+          </section>
+
+          <!-- Lab 2: bitwise and register -->
+          <section data-lab-panel="bitwise" id="panel-bitwise" role="tabpanel" aria-labelledby="tab-bitwise" class="lab-panel hidden">
+            <div class="bench">
+              <div class="bench-controls">
+                <div class="bench-step">
+                  <h2 class="wb-label">Register A</h2>
+                  <p class="hint">Click a bit to flip it. The small number under each bit is its weight.</p>
+                  <div id="regABits" class="bit-row" role="group" aria-label="Register A bits"></div>
+                </div>
+                <div class="bench-step">
+                  <h2 class="wb-label">Run an operation</h2>
+                  <div class="filter-row">
+                    <button type="button" data-bit-op="shl" class="btn-outline btn-sm">Shift left <code>&lt;&lt; 1</code></button>
+                    <button type="button" data-bit-op="shr" class="btn-outline btn-sm">Shift right <code>&gt;&gt; 1</code></button>
+                    <button type="button" data-bit-op="not" class="btn-outline btn-sm">Invert bits <code>~</code></button>
+                    <button type="button" data-bit-op="clear" class="btn-outline btn-sm">Clear to 0</button>
+                    <button type="button" data-bit-op="ones" class="btn-outline btn-sm">Set all to 1</button>
+                    <button id="toggleMaskBtn" type="button" class="btn-outline btn-sm" aria-pressed="false" aria-controls="regBMaskPanel">Show mask B</button>
+                  </div>
+                </div>
+                <div id="regBMaskPanel" class="bench-step mask-panel hidden">
+                  <div class="scope-head">
+                    <h2 class="wb-label">Mask register B</h2>
+                    <span id="regBReadout" class="mask-readout"></span>
+                  </div>
+                  <div id="regBBits" class="bit-row" role="group" aria-label="Mask register B bits"></div>
+                  <div class="filter-row">
+                    <button type="button" data-bit-op="and" class="btn-primary btn-sm">Apply <code>A &amp; B</code></button>
+                    <button type="button" data-bit-op="or" class="btn-primary btn-sm">Apply <code>A | B</code></button>
+                    <button type="button" data-bit-op="xor" class="btn-primary btn-sm">Apply <code>A ^ B</code></button>
+                  </div>
+                </div>
+                <div class="bench-step">
+                  <h2 class="wb-label">Try an example</h2>
+                  <div class="filter-row">
+                    <button type="button" data-bit-preset="mask" class="btn-outline btn-sm">Load a bitmask example</button>
+                    <button type="button" data-bit-preset="overflow" class="btn-outline btn-sm">Load 255 to see overflow</button>
+                    <button type="button" data-bit-preset="pow2" class="btn-outline btn-sm">Load a power of 2 (64)</button>
+                    <button type="button" data-bit-preset="reset" class="btn-outline btn-sm">Reset the register</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bench-scope">
+                <h2 class="wb-label">The same value, four ways</h2>
+                <div class="readouts">
+                  <div class="readout-card"><div class="r-label">Binary (8 bits)</div><div id="outBin" class="r-val r-main">0010 1010</div></div>
+                  <div class="readout-card"><div class="r-label">Hexadecimal</div><div id="outHex" class="r-val">0x2A</div></div>
+                  <div class="readout-card"><div class="r-label">Unsigned (0 to 255)</div><div id="outUnsigned" class="r-val">42</div></div>
+                  <div class="readout-card"><div class="r-label">Signed (two's complement)</div><div id="outSigned" class="r-val">42</div></div>
+                </div>
+                <p class="scope-note">Bits outlined in yellow changed in your last step. Bit <code>b7</code> is the sign bit when the value is read as signed.</p>
+              </div>
+            </div>
+            <div class="explain-strip" aria-live="polite">
+              <span class="explain-badge">What happened</span>
+              <span id="bitExplainText"></span>
+            </div>
+          </section>
+
+          <!-- Lab 3: resistor and Ohm's law -->
+          <section data-lab-panel="hardware" id="panel-hardware" role="tabpanel" aria-labelledby="tab-hardware" class="lab-panel hidden">
+            <div class="bench">
+              <div class="bench-controls">
+                <div class="bench-step">
+                  <h2 class="wb-label"><label for="resistorTypeInput">Type a resistance</label></h2>
+                  <p class="hint">Use values like 220, 1k, 4.7k or 10k. The bands update to match.</p>
+                  <div class="type-row">
+                    <input id="resistorTypeInput" type="text" class="input" inputmode="decimal" autocomplete="off" placeholder="220, 1k, 4.7k">
+                    <button id="applyResistorBtn" type="button" class="btn-primary">Show the bands</button>
+                  </div>
+                </div>
+                <div class="bench-step">
+                  <h2 class="wb-label">Or pick the band colours</h2>
+                  <div class="band-picks">
+                    <div class="band-pick"><span class="band-name" id="lblBand1">Band 1, first digit</span><div id="swBand1" class="color-swatches" role="radiogroup" aria-labelledby="lblBand1"></div></div>
+                    <div class="band-pick"><span class="band-name" id="lblBand2">Band 2, second digit</span><div id="swBand2" class="color-swatches" role="radiogroup" aria-labelledby="lblBand2"></div></div>
+                    <div class="band-pick"><span class="band-name" id="lblBand3">Band 3, multiplier</span><div id="swBand3" class="color-swatches" role="radiogroup" aria-labelledby="lblBand3"></div></div>
+                    <div class="band-pick"><span class="band-name" id="lblBand4">Band 4, tolerance</span><div id="swBand4" class="color-swatches" role="radiogroup" aria-labelledby="lblBand4"></div></div>
+                  </div>
+                </div>
+                <div class="bench-step">
+                  <h2 class="wb-label">Ohm's law inputs</h2>
+                  <div class="ohm-field">
+                    <label for="ohmVSlider">Voltage <span class="range-note">0 to 24 V on the slider</span></label>
+                    <div class="ohm-row">
+                      <input id="ohmVSlider" type="range" min="0" max="24" step="0.1" value="5" aria-describedby="ohmVUnit">
+                      <input id="ohmVNum" type="number" min="0" max="240" step="0.1" value="5" class="input num-input" aria-label="Voltage in volts">
+                      <span id="ohmVUnit" class="unit">V</span>
+                    </div>
+                  </div>
+                  <div class="ohm-field">
+                    <label for="ohmRSlider">Resistance <span class="range-note">10 Ω to 10 kΩ on the slider</span></label>
+                    <div class="ohm-row">
+                      <input id="ohmRSlider" type="range" min="10" max="10000" step="10" value="220" aria-describedby="ohmRUnit">
+                      <input id="ohmRNum" type="number" min="1" max="10000000" step="1" value="220" class="input num-input" aria-label="Resistance in ohms">
+                      <span id="ohmRUnit" class="unit">Ω</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bench-step">
+                  <h2 class="wb-label">Try an example</h2>
+                  <div class="filter-row">
+                    <button type="button" data-hw-preset="led" class="btn-outline btn-sm">Red LED on 5 V (220 Ω)</button>
+                    <button type="button" data-hw-preset="pullup" class="btn-outline btn-sm">Pull-up resistor (10 kΩ)</button>
+                    <button type="button" data-hw-preset="overload" class="btn-outline btn-sm">Overload a resistor</button>
+                    <button type="button" data-hw-preset="reset" class="btn-outline btn-sm">Reset the bench</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bench-scope">
+                <h2 class="wb-label">Resistor</h2>
+                <div class="resistor-stage">
+                  <div id="resistorSvgWrap" class="resistor-svg"></div>
+                  <div id="resistorReadout" class="resistor-value">220 Ω ±5%</div>
+                  <div id="resistorBandNames" class="band-list">Red, red, brown, gold</div>
+                </div>
+                <div class="readouts two">
+                  <div class="readout-card"><div class="r-label">Current, I = V ÷ R</div><div id="ohmCurrentOut" class="r-val">22.73 mA</div></div>
+                  <div class="readout-card"><div class="r-label">Power, P = V × I</div><div id="ohmPowerOut" class="r-val">0.114 W</div></div>
+                </div>
+                <div id="ohmSafetyBadge" class="safety-badge safety-safe" role="status">Safe for a ¼ W resistor</div>
+              </div>
+            </div>
+            <div class="explain-strip" aria-live="polite">
+              <span class="explain-badge">What happened</span>
+              <span id="hwExplainText"></span>
+            </div>
+          </section>
+
+          <!-- Per-lab notes -->
+          <div class="notes-drawer">
+            <button id="labNotesToggle" type="button" class="notes-toggle" aria-expanded="false" aria-controls="labNotesBody">
+              <span class="notes-title">Your notes for <span id="notesLabName">Lab 1: logic gates</span></span>
+              <span id="notesChevron" class="notes-chev">Open notes</span>
+            </button>
+            <div id="labNotesBody" class="notes-body hidden">
+              <label for="labNotesArea" class="sr-only">Notes for this lab</label>
+              <textarea id="labNotesArea" rows="5" class="textarea" placeholder="Write down observations, truth tables, masks or circuit values"></textarea>
+              <div class="notes-foot">
+                <span class="hint">Notes save on this device as you type, separately for each lab.</span>
+                <button id="downloadNotesBtn" type="button" class="btn-outline btn-sm">Download notes (.txt)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Ananth B.Tech Hub</strong>
+        <p>Free courses, labs and exam prep for B.Tech students. Curated by Mane Ram Naren at Ananth E Tech.</p>
+      </div>
+      <nav class="filter-row" aria-label="Footer">
+        <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
+        <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
+        <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
+        <a href="https://mramnaren2511-blip.github.io/" target="_blank" rel="noopener noreferrer" class="nav-link">Ananth E Tech ↗</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+  <script src="./labs.js"></script>
+</body>
+</html>

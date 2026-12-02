@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Prep: SDE and core ECE checklists | Ananth B.Tech Hub</title>
+  <meta name="description" content="Prepare for technical hiring rounds: online assessment patterns, core CS, C++, low-level design, behavioural interviews, and core ECE, embedded and VLSI topics, each with a free study link.">
+  <meta name="theme-color" content="#f3f6f9">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./interview.css">
+  <script>try{if(JSON.parse(localStorage.getItem('ananth_btech_theme_v3'))==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" data-page-link="home" class="brand-link">
+        <img src="./favicon.png" alt="" width="34" height="34">
+        <span class="brand-name">Ananth B.Tech Hub<small>by Ananth E Tech</small></span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="Main">
+        <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
+        <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./placement.html" data-page-link="placement" class="nav-link active" aria-current="page">Interview Prep</a>
+        <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="quickJumpBtn" type="button" class="icon-btn" aria-label="Search the hub"><span class="label">Search</span><span class="kbd-hint">/</span></button>
+        <button id="themeToggleBtn" type="button" class="icon-btn">Dark</button>
+        <button id="menuBtn" type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="placementRoot">
+      <section class="page-head">
+        <div class="container ip-head">
+          <div>
+            <h1>Interview Prep</h1>
+            <p class="section-desc">Get ready for the technical rounds companies run on campus and off campus. Pick your track, tick each topic as you learn it, and use the free study link beside it. Your progress stays on this device.</p>
+          </div>
+          <p class="ip-note">We train you for interviews. We don't place students in jobs.</p>
+        </div>
+      </section>
+
+      <section class="ip-tracks">
+        <div class="container">
+          <div class="track-tabs" role="tablist" aria-label="Interview track">
+            <button type="button" role="tab" id="tab-software" data-track="software" aria-controls="trackPanel" aria-selected="true">
+              <span class="tab-name">Software and systems (SDE)</span>
+              <span class="tab-short">Online assessments, core CS, C++ and design rounds</span>
+              <span class="tab-meta"><span class="tab-count">0 of 0</span><span class="tab-bar" aria-hidden="true"><i></i></span></span>
+            </button>
+            <button type="button" role="tab" id="tab-ece" data-track="ece" aria-controls="trackPanel" aria-selected="false" tabindex="-1">
+              <span class="tab-name">Core ECE, embedded and VLSI</span>
+              <span class="tab-short">Digital, embedded C, Verilog, analog and signals</span>
+              <span class="tab-meta"><span class="tab-count">0 of 0</span><span class="tab-bar" aria-hidden="true"><i></i></span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section ip-body" id="trackPanel" role="tabpanel" aria-labelledby="tab-software">
+        <div class="container ip-layout">
+          <aside class="readiness" aria-live="polite">
+            <h2 id="placeTrackTitle">Software and systems (SDE)</h2>
+            <p id="placeTrackSub" class="readiness-sub"></p>
+            <p class="readiness-num"><span id="placePct">0%</span> <span class="readiness-label">ready</span></p>
+            <div class="progress-track"><div id="placeBar" class="progress-fill"></div></div>
+            <p id="placeMeta" class="readiness-meta">0 of 0 topics done</p>
+            <button type="button" class="btn-primary" data-open-revision>Open the 10-minute revision</button>
+          </aside>
+          <div id="moduleList" class="modules"></div>
+        </div>
+      </section>
+
+      <button type="button" class="btn-primary rev-fab" data-open-revision>10-minute revision</button>
+
+      <div id="revisionDrawerBackdrop" class="drawer-backdrop hidden">
+        <aside class="slide-drawer" role="dialog" aria-modal="true" aria-labelledby="revTitle">
+          <div class="drawer-head">
+            <div>
+              <h2 id="revTitle">10-minute revision</h2>
+              <p>The facts interviewers ask most. Read it just before you go in.</p>
+            </div>
+            <button id="closeRevisionBtn" type="button" class="icon-btn">Close</button>
+          </div>
+          <div class="drawer-body" tabindex="0" aria-label="Revision notes">
+            <section class="rev-card">
+              <h3>Time complexity</h3>
+              <dl class="rev-table">
+                <dt>Array index or hash lookup</dt><dd><code>O(1)</code> (hash lookup on average)</dd>
+                <dt>Binary search, balanced BST</dt><dd><code>O(log n)</code></dd>
+                <dt>Merge sort, heap sort</dt><dd><code>O(n log n)</code></dd>
+                <dt>Quick sort</dt><dd><code>O(n log n)</code> average, <code>O(n²)</code> worst</dd>
+                <dt>BFS or DFS on a graph</dt><dd><code>O(V + E)</code></dd>
+                <dt>Dijkstra with a min-heap</dt><dd><code>O((V + E) log V)</code></dd>
+              </dl>
+            </section>
+            <section class="rev-card">
+              <h3>C++ memory rules</h3>
+              <ul>
+                <li>Stack memory is freed automatically when the function returns. Heap memory lives until you free it, ideally through RAII.</li>
+                <li>Prefer <code>std::unique_ptr</code> to raw <code>new</code> and <code>delete</code>.</li>
+                <li>Never return a pointer or reference to a local variable. It dangles once the function returns.</li>
+                <li><code>volatile</code> stops the compiler caching a value, for hardware registers and variables an ISR changes. It does not make code thread-safe.</li>
+              </ul>
+            </section>
+            <section class="rev-card">
+              <h3>The four OOP pillars</h3>
+              <ul>
+                <li><strong>Encapsulation:</strong> keep state private and expose clear methods.</li>
+                <li><strong>Inheritance:</strong> reuse and specialise a base class.</li>
+                <li><strong>Polymorphism:</strong> the right override runs at runtime through virtual functions.</li>
+                <li><strong>Abstraction:</strong> pure virtual interfaces separate what from how.</li>
+              </ul>
+            </section>
+            <section class="rev-card">
+              <h3>Gates and flip-flops</h3>
+              <dl class="rev-table">
+                <dt>Universal gates</dt><dd>NAND, NOR</dd>
+                <dt>D flip-flop</dt><dd><code>Q⁺ = D</code></dd>
+                <dt>T flip-flop</dt><dd><code>Q⁺ = T ⊕ Q</code>, used in counters</dd>
+                <dt>JK flip-flop</dt><dd>J = K = 1 toggles. No invalid state, unlike SR.</dd>
+                <dt>Setup and hold</dt><dd>Data must stay stable for the setup time before and the hold time after the clock edge.</dd>
+              </dl>
+            </section>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Ananth B.Tech Hub</strong>
+        <p>Free courses, labs and exam prep for B.Tech students. Curated by Mane Ram Naren at Ananth E Tech.</p>
+      </div>
+      <nav class="filter-row" aria-label="Footer">
+        <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
+        <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
+        <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
+        <a href="https://mramnaren2511-blip.github.io/" target="_blank" rel="noopener noreferrer" class="nav-link">Ananth E Tech ↗</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+  <script src="./placement.js"></script>
+</body>
+</html>

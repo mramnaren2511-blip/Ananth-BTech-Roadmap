@@ -1,0 +1,97 @@
+/* GATE Prep — page styles. Uses the tokens from styles.css. */
+
+/* branch switcher */
+.gate-branches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 32px; }
+.gate-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 76px; padding: 14px 16px; text-align: left; background: var(--surface); border: 1.5px solid var(--rule-strong); border-radius: 10px; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s, transform .1s; }
+.gate-tab:hover { border-color: var(--ink); }
+.gate-tab:active { transform: translateY(1px); }
+.gate-tab-code { font-weight: 760; font-stretch: 116%; font-size: 21px; letter-spacing: -.02em; line-height: 1.1; }
+.gate-tab-name { font-size: 14px; color: var(--muted); line-height: 1.3; }
+.gate-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.gate-tab.active .gate-tab-name { color: #c9d7ea; }
+html.dark .gate-tab.active { background: var(--blue); border-color: var(--blue); color: #04122b; }
+html.dark .gate-tab.active .gate-tab-name { color: #04122b; }
+
+/* whole-branch progress */
+.gate-total { min-width: 240px; text-align: right; }
+.gate-total-num { font-weight: 760; font-stretch: 118%; font-size: clamp(40px, 4.4vw, 60px); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.gate-total-label { color: var(--muted); margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.gate-total .progress-fill { background: var(--ok); }
+.gate-notice { margin-bottom: 24px; }
+
+/* subjects */
+.gate-subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.gate-subject { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px 22px 12px; transition: border-color .3s; }
+.gate-subject.complete { border-color: color-mix(in srgb, var(--ok) 60%, var(--rule)); }
+.gate-subj-head h3 { font-size: 20px; font-stretch: 106%; letter-spacing: -.015em; }
+.gate-subj-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 6px 0 12px; color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.gate-marks { color: var(--soft); font-weight: 560; }
+.gate-tbc { color: var(--warn); font-weight: 600; }
+.gate-subject .progress-track { height: 6px; }
+.gate-subject .progress-fill { background: var(--ok); }
+.gate-subject.complete .gate-subj-count::after { content: " done"; color: var(--ok); font-weight: 640; }
+.gate-topics { list-style: none; margin: 10px 0 0; padding: 0; }
+.gate-topics li + li { border-top: 1px solid var(--rule); }
+.gate-check { display: flex; gap: 12px; align-items: flex-start; min-height: 46px; padding: 11px 2px; cursor: pointer; color: var(--soft); }
+.gate-check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ok); cursor: pointer; }
+.gate-check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ok) 70%, transparent); }
+.gate-check:hover span { color: var(--ink); }
+.gate-reset { margin-top: 22px; }
+
+/* papers */
+.gate-papers { align-items: start; }
+.gate-h3 { font-size: 22px; font-stretch: 106%; margin-bottom: 10px; }
+.gate-p { color: var(--soft); margin-bottom: 20px; }
+.gate-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.gate-table th, .gate-table td { text-align: left; padding: 11px 10px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.gate-table thead th { font-weight: 640; color: var(--soft); }
+.gate-table tbody th { font-weight: 700; }
+.gate-pending { color: var(--muted); font-size: 14.5px; }
+
+/* notes */
+.gate-notes { display: grid; gap: 34px; }
+.gate-note-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.gate-note-head h3 { font-size: 22px; font-stretch: 106%; }
+.gate-formula { justify-content: flex-start; }
+.gate-formula h4 { font-size: 17px; font-weight: 680; }
+.gate-math { padding: 14px 10px; background: var(--sunk); border-radius: 8px; overflow-x: auto; }
+.gate-math math { font-size: 1.3em; color: var(--ink); }
+.gate-formula p { color: var(--soft); font-size: 15px; }
+.gate-starter { color: var(--muted); }
+
+/* let wide maths scroll inside its card instead of widening the page */
+.gate-notes > *, .gate-notes .grid-2 > *, .gate-formula, .gate-math, .gate-subjects > * { min-width: 0; }
+/* page buttons meet the 44px touch target */
+#gateRoot .btn-sm { min-height: 44px; }
+
+/* print-only document, filled by gate.js before window.print() */
+.print-doc { display: none; }
+
+@media (max-width: 1040px) {
+  .gate-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .gate-subjects { grid-template-columns: 1fr; }
+  .gate-total { text-align: left; min-width: 0; width: 100%; }
+  .gate-tab { min-height: 68px; padding: 12px; }
+  .gate-tab-code { font-size: 18px; }
+  .gate-tab-name { font-size: 13px; }
+  .gate-note-head .btn-sm { width: 100%; white-space: normal; text-align: center; padding-block: 8px; }
+}
+
+@media print {
+  @page { margin: 16mm 14mm; }
+  body.printing > *:not(main), body.printing main > *:not(.print-doc), body.printing .skip { display: none !important; }
+  body.printing .print-doc { display: block !important; color: #000; background: #fff; font: 11.5pt/1.45 var(--sans); }
+  .pd-head { border-bottom: 2px solid #000; padding-bottom: 8pt; margin-bottom: 14pt; }
+  .pd-head h1 { font-size: 22pt; color: #000; }
+  .pd-head p { margin-top: 3pt; color: #222; }
+  .pd-subject { break-before: page; }
+  .pd-subject:first-of-type { break-before: auto; }
+  .pd-subject h2 { font-size: 15pt; color: #000; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 1px solid #888; }
+  .pd-formula { break-inside: avoid; padding: 8pt 0; border-bottom: .5pt solid #bbb; }
+  .pd-formula h3 { font-size: 12pt; color: #000; margin-bottom: 4pt; }
+  .pd-formula math { font-size: 14pt; color: #000; margin: 4pt 0; }
+  .pd-formula p { color: #111; }
+  .pd-foot { margin-top: 16pt; font-size: 9.5pt; color: #333; }
+}

@@ -1,0 +1,30 @@
+Ananth B.Tech Hub — Phase 1, for review
+
+HOW TO OPEN
+1. Extract the whole zip first.
+2. Double-click index.html. It works without internet or a server.
+   To check it the way GitHub Pages will serve it, run this in the folder:
+       python -m http.server 4350
+   then open http://localhost:4350
+
+WHAT IS IN PHASE 1
+- New design across all four pages, in Ananth E Tech's fonts and colours, with light and dark mode.
+- Roadmap (Home): all 24 courses, filters, bookmarks, progress and the progress card are kept.
+  A new progress board shows every course as a square by year, and it fills in as you mark courses done.
+- Feedback now opens a pre-filled email to ananthetech@gmail.com, with a "Copy formatted message" fallback.
+  To send silently instead, paste a Formspree endpoint into FORMSPREE_ENDPOINT in home.js.
+- Basic Labs: renamed from Mini-Labs. All 3 labs and the notes export are kept.
+- Interview Prep: renamed from Placement. It has new SDE and core ECE / embedded / VLSI tracks,
+  progress tracking, and the 10-minute revision drawer. 45 topics already have checked free study links.
+- GATE Prep: the Pomodoro timer is removed. It has a branch switcher (EC, CS, ME, EE), typeset formulas
+  and "Download as PDF" for notes.
+- Students' saved progress from the old version carries over.
+
+STILL TO DO IN PHASE 2 (each needs checking against official sources)
+- GATE: the official syllabus for each branch. The topic lists are drafts and are marked on the page.
+- GATE: marks weightage per subject. Only General Aptitude (15 marks) is filled in.
+- GATE: links to each year's question paper and answer key. For now, one official downloads page is linked.
+- GATE: formula and short notes for every topic. A starter set is there now.
+- Interview Prep: study links for the 8 topics that show "Study link coming in the next update".
+
+The folder "original" holds the files exactly as received, for comparison.
