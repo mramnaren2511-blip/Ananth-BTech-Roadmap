@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interview Prep: SDE and core ECE checklists | Ananth B.Tech Hub</title>
   <meta name="description" content="Prepare for technical hiring rounds: online assessment patterns, core CS, C++, low-level design, behavioural interviews, and core ECE, embedded and VLSI topics, each with a free study link.">
-  <meta name="theme-color" content="#f3f6f9">
+  <meta name="theme-color" content="#050807">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./interview.css">
-  <script>try{if(JSON.parse(localStorage.getItem('ananth_btech_theme_v3'))==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="stylesheet" href="./doomsday.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('ananth_btech_theme_v4'))||'doomsday';if(t==='doomsday')document.documentElement.classList.add('doomsday');else if(t==='odin')document.documentElement.classList.add('odin');else if(t==='dark')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('doomsday')}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="doomsday-strip" role="banner" aria-label="Doomsday Edition countdown">
+    <div class="container doomsday-strip-inner">
+      <span class="doomsday-strip-label"><span class="doomsday-strip-dot" aria-hidden="true"></span>DOOMSDAY EDITION (DEC 10–20) • SURVIVE SEMESTERS, LABS &amp; GATE</span>
+      <span class="doomsday-strip-timer"><span>T-MINUS</span><strong id="doomsdayCountdown">-- : -- : -- : --</strong></span>
+    </div>
+  </div>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="./index.html" data-page-link="home" class="brand-link">
@@ -22,13 +29,18 @@
       </a>
       <nav class="nav-links" id="mainNav" aria-label="Main">
         <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
+        <a href="./index.html#playground-hub" class="nav-link">Playground</a>
         <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./projects.html" data-page-link="projects" class="nav-link">Projects</a>
         <a href="./placement.html" data-page-link="placement" class="nav-link active" aria-current="page">Interview Prep</a>
         <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
+        <a href="./debug.html" data-page-link="debug" class="nav-link">Debug</a>
       </nav>
       <div class="nav-actions">
         <button id="quickJumpBtn" type="button" class="icon-btn" aria-label="Search the hub"><span class="label">Search</span><span class="kbd-hint">/</span></button>
+        <button id="terminalToggleBtn" type="button" class="icon-btn" aria-label="Open engineering terminal">&gt;_</button>
         <button id="themeToggleBtn" type="button" class="icon-btn">Dark</button>
+        <button id="doomsdayToggleBtn" type="button" class="icon-btn" aria-pressed="true">Doomsday</button>
         <button id="menuBtn" type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mainNav">Menu</button>
       </div>
     </div>
@@ -143,6 +155,7 @@
       <nav class="filter-row" aria-label="Footer">
         <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
         <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./projects.html" data-page-link="projects" class="nav-link">Projects</a>
         <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
         <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
         <a href="https://mramnaren2511-blip.github.io/" target="_blank" rel="noopener noreferrer" class="nav-link">Ananth E Tech ↗</a>
@@ -150,6 +163,7 @@
     </div>
   </footer>
   <script src="./app.js"></script>
+  <script src="./doomsday.js"></script>
   <script src="./placement.js"></script>
 </body>
 </html>

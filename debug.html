@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug the Trap Arena: C/C++, Bitwise &amp; Core ECE | Ananth B.Tech Hub</title>
+  <meta name="description" content="Interactive placement and GATE trap questions covering C/C++ pointers, bitwise operations, memory layout, and core ECE circuits and digital logic with instant feedback.">
+  <meta name="theme-color" content="#050807">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./doomsday.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('ananth_btech_theme_v4'))||'doomsday';if(t==='doomsday')document.documentElement.classList.add('doomsday');else if(t==='odin')document.documentElement.classList.add('odin');else if(t==='dark')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('doomsday')}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="doomsday-strip" role="banner" aria-label="Doomsday Edition countdown">
+    <div class="container doomsday-strip-inner">
+      <span class="doomsday-strip-label"><span class="doomsday-strip-dot" aria-hidden="true"></span>DOOMSDAY EDITION (DEC 10–20) • SURVIVE SEMESTERS, LABS &amp; GATE</span>
+      <span class="doomsday-strip-timer"><span>T-MINUS</span><strong id="doomsdayCountdown">-- : -- : -- : --</strong></span>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" data-page-link="home" class="brand-link">
+        <img src="./favicon.png" alt="" width="34" height="34">
+        <span class="brand-name">Ananth B.Tech Hub<small>by Ananth E Tech</small></span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="Main">
+        <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
+        <a href="./index.html#playground-hub" class="nav-link">Playground</a>
+        <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./projects.html" data-page-link="projects" class="nav-link">Projects</a>
+        <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
+        <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
+        <a href="./debug.html" data-page-link="debug" class="nav-link active" aria-current="page">Debug</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="quickJumpBtn" type="button" class="icon-btn" aria-label="Search the hub"><span class="label">Search</span><span class="kbd-hint">/</span></button>
+        <button id="terminalToggleBtn" type="button" class="icon-btn" aria-label="Open engineering terminal">&gt;_</button>
+        <button id="themeToggleBtn" type="button" class="icon-btn">Dark</button>
+        <button id="doomsdayToggleBtn" type="button" class="icon-btn" aria-pressed="true">Doomsday</button>
+        <button id="menuBtn" type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Debug the Trap Arena</h1>
+        <p class="section-desc">12 classic placement and GATE traps across C/C++ pointers, bitwise &amp; memory layout, and Core ECE circuits/digital logic. Click an option for instant feedback and the 2-line breakdown of why it catches 80% of students.</p>
+        <div id="debugCatTabs" class="proj-tabs" role="tablist" aria-label="Filter trap category">
+          <button type="button" role="tab" class="proj-tab active" data-debug-cat="all" aria-selected="true">ALL (12)</button>
+          <button type="button" role="tab" class="proj-tab" data-debug-cat="pointers" aria-selected="false">C/C++ POINTERS</button>
+          <button type="button" role="tab" class="proj-tab" data-debug-cat="bitwise" aria-selected="false">BITWISE &amp; MEMORY</button>
+          <button type="button" role="tab" class="proj-tab" data-debug-cat="ece" aria-selected="false">CORE ECE &amp; DIGITAL</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="container">
+        <div class="debug-bar">
+          <div class="debug-stats" aria-live="polite">
+            <span>SOLVED: <strong id="debugSolved">0 / 12</strong></span>
+            <span>ACCURACY: <strong id="debugAccuracy">0%</strong></span>
+            <span>SCORE: <strong id="debugScore">0</strong></span>
+          </div>
+          <button id="debugResetBtn" type="button" class="btn-outline btn-sm" style="border-radius:0;">Reset Arena</button>
+        </div>
+        <div id="debugList" class="debug-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Ananth B.Tech Hub</strong>
+        <p>Free courses, labs and exam prep for B.Tech students. Curated by Mane Ram Naren at Ananth E Tech.</p>
+      </div>
+      <nav class="filter-row" aria-label="Footer">
+        <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
+        <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./projects.html" data-page-link="projects" class="nav-link">Projects</a>
+        <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
+        <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
+        <a href="https://mramnaren2511-blip.github.io/" target="_blank" rel="noopener noreferrer" class="nav-link">Ananth E Tech ↗</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+  <script src="./doomsday.js"></script>
+  <script src="./debug.js"></script>
+</body>
+</html>

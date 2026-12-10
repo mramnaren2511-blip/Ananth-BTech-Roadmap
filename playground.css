@@ -1,0 +1,1029 @@
+/* Ananth B.Tech Hub — DUAL-REALM EXPERIENCE / PLAYGROUND HUB
+   Zero-dependency Vanilla CSS. Strictly inherits Doom, Odin, Dark, and Light theme variables.
+   GPU-accelerated animations, prefers-reduced-motion safe, mobile-first touch targets. */
+
+.pg-hub {
+  position: relative;
+  overflow: hidden;
+}
+
+.pg-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pg-header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--realm-hi, var(--link));
+  margin-bottom: 8px;
+}
+
+.pg-kicker-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--realm-hi, var(--blue));
+  display: inline-block;
+  box-shadow: 0 0 10px var(--realm-hi, var(--blue));
+}
+
+.pg-sub {
+  color: var(--muted);
+  max-width: 60ch;
+  margin-top: 6px;
+  font-size: 15.5px;
+}
+
+.pg-badge-pill,
+.pg-sfx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sunk);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+  border-radius: var(--r);
+}
+
+.pg-sfx-btn {
+  cursor: pointer;
+  min-height: 34px;
+}
+
+.pg-sfx-btn:hover {
+  border-color: var(--realm-hi, var(--blue));
+  color: var(--ink);
+}
+
+/* Sharp tactical geometry in Doom & Odin modes */
+html.doomsday .pg-badge-pill,
+html.odin .pg-badge-pill,
+html.doomsday .pg-sfx-btn,
+html.odin .pg-sfx-btn,
+html.doomsday .pg-tab,
+html.odin .pg-tab,
+html.doomsday .pg-stage,
+html.odin .pg-stage,
+html.doomsday .pg-reflex-pad,
+html.odin .pg-reflex-pad,
+html.doomsday .pg-breach-pad,
+html.odin .pg-breach-pad,
+html.doomsday .pg-choice-btn,
+html.odin .pg-choice-btn,
+html.doomsday .pg-result-box,
+html.odin .pg-result-box,
+html.doomsday .pg-bridge,
+html.odin .pg-bridge,
+html.doomsday .pg-realm-pill,
+html.odin .pg-realm-pill,
+html.doomsday .pg-modal-box,
+html.odin .pg-modal-box,
+html.doomsday .pg-stat-chip,
+html.odin .pg-stat-chip,
+html.doomsday .pg-odin-arena,
+html.odin .pg-odin-arena,
+html.doomsday .pg-rune-cell,
+html.odin .pg-rune-cell,
+html.doomsday .pg-chip-btn,
+html.odin .pg-chip-btn,
+html.doomsday .pg-how-bar,
+html.odin .pg-how-bar {
+  border-radius: 0 !important;
+}
+
+/* Module Selector Tabs */
+.pg-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.pg-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--soft);
+  border-radius: var(--r);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease), transform 0.14s var(--ease);
+}
+
+.pg-tab:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.pg-tab.is-active {
+  border-color: var(--realm-hi, var(--blue));
+  background: var(--sunk);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 var(--realm-hi, var(--blue));
+}
+
+.pg-tab-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--realm-gold, var(--muted));
+  text-transform: uppercase;
+}
+
+.pg-tab.is-active .pg-tab-num {
+  color: var(--realm-hi, var(--blue));
+}
+
+.pg-tab-title {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.pg-tab-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* Stage Container */
+.pg-stage {
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  border-radius: var(--r);
+  padding: clamp(18px, 3vw, 32px);
+  position: relative;
+  min-height: 360px;
+}
+
+.pg-panel {
+  display: none;
+  animation: pgFadeIn 0.24s var(--ease);
+}
+
+.pg-panel.is-active {
+  display: block;
+}
+
+@keyframes pgFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pg-panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.pg-panel-title {
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 740;
+}
+
+.pg-panel-desc {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin-top: 4px;
+  max-width: 58ch;
+}
+
+/* 2-Second Understanding Micro-Prompt Bar */
+.pg-how-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border: 1px solid color-mix(in srgb, var(--realm-hi, #FACC15) 35%, var(--rule));
+  background: color-mix(in srgb, var(--realm-hi, #FACC15) 7%, var(--surface));
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: var(--r);
+}
+
+.pg-how-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--realm-hi, var(--link));
+  white-space: nowrap;
+}
+
+.pg-stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pg-stat-chip {
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  border-radius: var(--r);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-stat-chip strong {
+  color: var(--realm-hi, var(--ink));
+  font-size: 13.5px;
+}
+
+/* Shared Form Controls inside Playground */
+.pg-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.pg-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--r);
+  font-size: 15px;
+}
+
+html.doomsday .pg-input,
+html.odin .pg-input {
+  border-radius: 0;
+}
+
+.pg-input:focus {
+  outline: none;
+  border-color: var(--realm-hi, var(--blue));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--realm-hi, var(--blue)) 24%, transparent);
+}
+
+.pg-input-hint {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--bad, #EF4444);
+  min-height: 16px;
+}
+
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.pg-btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1.5px solid var(--realm-hi, var(--navy));
+  background: var(--realm-fill, var(--navy));
+  color: #F8FAFC;
+  font-weight: 680;
+  font-size: 14.5px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  border-radius: var(--r);
+  transition: transform 0.12s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+html.doomsday .pg-btn-accent,
+html.odin .pg-btn-accent {
+  border-radius: 0;
+}
+
+html.odin .pg-btn-accent {
+  background: #D97706;
+  border-color: #FACC15;
+  color: #060503;
+}
+
+.pg-btn-accent:hover {
+  filter: brightness(1.1);
+}
+
+.pg-btn-accent:active {
+  transform: translateY(1px);
+}
+
+.pg-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1.5px solid var(--realm-gold, #C5A059);
+  background: color-mix(in srgb, var(--realm-gold, #C5A059) 14%, var(--surface));
+  color: var(--ink);
+  font-weight: 680;
+  font-size: 14.5px;
+  cursor: pointer;
+  border-radius: var(--r);
+  transition: transform 0.12s var(--ease), background-color 0.18s var(--ease);
+}
+
+html.doomsday .pg-btn-gold,
+html.odin .pg-btn-gold {
+  border-radius: 0;
+}
+
+.pg-btn-gold:hover {
+  background: color-mix(in srgb, var(--realm-gold, #C5A059) 24%, var(--surface));
+}
+
+/* ==========================================================================
+   DOOM MODULE 1: INSTINCT REFLEX ARENA
+   ========================================================================== */
+.pg-reflex-pad {
+  position: relative;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: clamp(24px, 4vw, 44px) 20px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: background-color 0.12s linear, border-color 0.12s linear;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  gap: 18px;
+}
+
+.pg-reflex-pad[data-state="arming"] {
+  border-color: #B45309;
+  background: color-mix(in srgb, #7C2D12 18%, var(--surface));
+}
+
+.pg-reflex-pad[data-state="go"] {
+  border-color: var(--realm-hi, #27A15E);
+  background: color-mix(in srgb, var(--realm-fill, #1E824C) 38%, var(--surface));
+}
+
+.pg-reflex-pad[data-state="early"] {
+  border-color: var(--bad, #D94848);
+  background: color-mix(in srgb, #991B1B 24%, var(--surface));
+}
+
+.pg-lights {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.pg-light {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--sunk);
+  transition: background-color 0.08s linear, box-shadow 0.08s linear, transform 0.08s linear;
+}
+
+.pg-light.is-red {
+  background: #DC2626;
+  border-color: #FCA5A5;
+  box-shadow: 0 0 16px rgba(220, 38, 38, 0.7);
+}
+
+.pg-light.is-go {
+  background: var(--realm-hi, #27A15E);
+  border-color: #DCFCE7;
+  box-shadow: 0 0 22px var(--realm-hi, #27A15E);
+  transform: scale(1.12);
+}
+
+.pg-reflex-readout {
+  font-family: var(--mono);
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.pg-reflex-hint {
+  font-size: 14px;
+  color: var(--soft);
+  max-width: 44ch;
+}
+
+.pg-scope-canvas {
+  width: 100%;
+  max-width: 520px;
+  height: 54px;
+  display: block;
+}
+
+/* ==========================================================================
+   DOOM MODULE 2: CAMPUS CHAOS PERSONA
+   ========================================================================== */
+.pg-quiz-progress {
+  height: 4px;
+  background: var(--rule);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.pg-quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--realm-hi, var(--blue));
+  transition: width 0.25s var(--ease);
+}
+
+.pg-q-step {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--realm-gold, var(--muted));
+  margin-bottom: 8px;
+}
+
+.pg-q-text {
+  font-size: clamp(19px, 2.3vw, 24px);
+  font-weight: 720;
+  margin-bottom: 16px;
+}
+
+.pg-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pg-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--r);
+  cursor: pointer;
+  text-align: left;
+  font-size: 14.5px;
+  font-weight: 560;
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), transform 0.1s var(--ease);
+}
+
+.pg-choice-btn:hover {
+  border-color: var(--realm-hi, var(--blue));
+  background: var(--sunk);
+}
+
+.pg-choice-btn:active {
+  transform: scale(0.99);
+}
+
+.pg-react-flash {
+  margin-top: 12px;
+  min-height: 22px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--realm-hi, var(--link));
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   DOOM MODULE 3: TAP-TO-BREACH CLASSIFIED ACCESS
+   ========================================================================== */
+.pg-breach-pad {
+  position: relative;
+  border: 1.5px solid var(--rule-strong);
+  background: #050807;
+  color: #E2E8F0;
+  border-radius: var(--r);
+  overflow: hidden;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.pg-breach-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.pg-breach-overlay {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.pg-breach-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--realm-hi, #27A15E);
+}
+
+.pg-breach-center {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.pg-breach-pct {
+  font-family: var(--mono);
+  font-size: clamp(34px, 6vw, 56px);
+  font-weight: 760;
+  line-height: 1;
+  color: #F8FAFC;
+}
+
+.pg-breach-log {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #94A3B8;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+.pg-breach-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.pg-breach-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--realm-fill, #1E824C), var(--realm-hi, #27A15E), var(--realm-gold, #C5A059));
+  transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+   DOOM MODULE 4: SQUAD SYNERGY GENERATOR
+   ========================================================================== */
+.pg-squad-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pg-squad-card {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pg-realm-picker {
+  display: flex;
+  gap: 8px;
+}
+
+.pg-realm-pill {
+  flex: 1;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: var(--r);
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.pg-realm-pill.is-doom.is-selected {
+  border-color: #27A15E;
+  background: rgba(30, 130, 76, 0.22);
+  color: #DCFCE7;
+}
+
+.pg-realm-pill.is-odin.is-selected {
+  border-color: #FACC15;
+  background: rgba(200, 155, 43, 0.22);
+  color: #FEF08A;
+}
+
+html:not(.doomsday):not(.odin):not(.dark) .pg-realm-pill.is-doom.is-selected {
+  color: #0F3D24;
+}
+
+html:not(.doomsday):not(.odin):not(.dark) .pg-realm-pill.is-odin.is-selected {
+  color: #78350F;
+}
+
+/* ==========================================================================
+   ODIN-EXCLUSIVE 4 GAMES (BIFROST, VALHALLA, ODINFORCE, ALLFATHER'S VERDICT)
+   ========================================================================== */
+.pg-odin-arena {
+  position: relative;
+  border: 1.5px solid #3F3320;
+  background: radial-gradient(circle at 50% 45%, #161108 0%, #060503 78%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overflow: hidden;
+  transition: transform 0.08s linear, border-color 0.15s linear;
+}
+
+.pg-odin-arena.is-pulse {
+  border-color: #FEF08A;
+  transform: scale(1.008);
+}
+
+.pg-odin-arena.is-hold-pad {
+  touch-action: none;
+  cursor: pointer;
+}
+
+.pg-odin-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  display: block;
+}
+
+.pg-odin-status {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FEF08A;
+  text-align: center;
+  min-height: 20px;
+}
+
+.pg-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid #FACC15;
+  background: rgba(250, 204, 21, 0.16);
+  color: #FEF08A;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Valhalla 3x3 Rune Grid */
+.pg-rune-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.pg-rune-cell {
+  aspect-ratio: 1 / 1;
+  min-height: 76px;
+  border: 1.5px solid #3F3320;
+  background: #0E0B07;
+  color: #A8A29E;
+  font-size: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.1s, background-color 0.1s, color 0.1s, transform 0.08s, box-shadow 0.12s;
+  touch-action: manipulation;
+}
+
+.pg-rune-cell:hover {
+  border-color: #C89B2B;
+  color: #FEF08A;
+}
+
+.pg-rune-cell.is-lit {
+  border-color: #FEF08A;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.42), rgba(180, 83, 9, 0.25));
+  color: #FFFBEB;
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.65);
+  transform: scale(0.96);
+}
+
+.pg-rune-cell.is-wrong {
+  border-color: #EF4444;
+  background: rgba(220, 38, 38, 0.28);
+  color: #FECACA;
+}
+
+/* Oracle Dilemma Chips */
+.pg-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pg-chip-btn {
+  padding: 8px 14px;
+  border: 1px solid #3F3320;
+  background: #0E0B07;
+  color: #E7E5E4;
+  font-size: 13.5px;
+  font-weight: 560;
+  cursor: pointer;
+  border-radius: var(--r);
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.pg-chip-btn:hover,
+.pg-chip-btn.is-selected {
+  border-color: #FACC15;
+  background: rgba(250, 204, 21, 0.16);
+  color: #FEF08A;
+}
+
+/* ==========================================================================
+   SHARED RESULT BOX & SILENT CURIOSITY BRIDGE
+   ========================================================================== */
+.pg-result-box {
+  margin-top: 18px;
+  border: 1.5px solid var(--realm-hi, var(--blue));
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: clamp(18px, 3vw, 26px);
+  animation: pgFadeIn 0.26s var(--ease);
+}
+
+.pg-result-kicker {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--realm-gold, var(--muted));
+  margin-bottom: 6px;
+}
+
+.pg-result-title {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 780;
+  color: var(--ink);
+  line-height: 1.12;
+}
+
+.pg-result-desc {
+  color: var(--soft);
+  margin-top: 8px;
+  max-width: 60ch;
+  font-size: 15px;
+}
+
+.pg-synergy-bars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.pg-synergy-metric {
+  border: 1px solid var(--rule);
+  background: var(--sunk);
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.pg-synergy-metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--realm-hi, var(--ink));
+}
+
+/* The Silent Trojan Horse — Subtle, Zero-Pressure Curiosity Link */
+.pg-bridge {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--realm-gold, var(--blue));
+  background: var(--sunk);
+  border-radius: var(--r);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--soft);
+}
+
+.pg-bridge a {
+  color: var(--realm-hi, var(--link));
+  font-weight: 660;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pg-bridge a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   9:16 STORY CARD PREVIEW & DOWNLOAD MODAL
+   ========================================================================== */
+.pg-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(3, 5, 4, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.pg-modal.hidden {
+  display: none !important;
+}
+
+.pg-modal-box {
+  width: 100%;
+  max-width: 440px;
+  max-height: 94vh;
+  overflow-y: auto;
+  border: 1.5px solid var(--realm-gold, var(--rule-strong));
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pg-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.pg-modal-title {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--realm-gold, var(--ink));
+}
+
+.pg-modal-close {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.pg-card-frame {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 64vh;
+  margin-inline: auto;
+  border: 1px solid var(--rule-strong);
+  background: #040605;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pg-card-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pg-modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pg-modal-actions .pg-btn-accent {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .pg-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pg-choices,
+  .pg-squad-grid,
+  .pg-synergy-bars {
+    grid-template-columns: 1fr;
+  }
+  .pg-tab {
+    padding: 12px;
+  }
+  .pg-tab-meta {
+    display: none;
+  }
+  .pg-reflex-pad,
+  .pg-breach-pad {
+    min-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-panel,
+  .pg-result-box,
+  .pg-tab,
+  .pg-choice-btn,
+  .pg-light,
+  .pg-breach-bar-fill,
+  .pg-odin-arena,
+  .pg-rune-cell {
+    animation: none !important;
+    transition: none !important;
+  }
+}

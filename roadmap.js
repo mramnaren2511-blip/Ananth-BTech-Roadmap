@@ -242,72 +242,158 @@
       if (window.AnanthRoadmap && window.AnanthRoadmap.onRender) window.AnanthRoadmap.onRender(state);
     }
 
-    // PNG Progress Card (Sharp Blueprint Aesthetic)
+    // PNG Progress Card (Doomsday Emerald & Steel when active, Blueprint otherwise)
     function downloadProgressCard() {
       const c = document.createElement('canvas');
       c.width = 1200; c.height = 630;
       const ctx = c.getContext('2d');
       if (!ctx) return;
 
-      ctx.fillStyle = '#0B1A36';
-      ctx.fillRect(0, 0, 1200, 630);
-      ctx.strokeStyle = 'rgba(27,141,255,0.12)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < 1200; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 630); ctx.stroke(); }
-      for (let y = 0; y < 630; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke(); }
-      ctx.strokeStyle = '#1B8DFF';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(28, 28, 1144, 574);
-
+      const isDoom = document.documentElement.classList.contains('doomsday');
       const done = state.completedIds.length;
       const pct = Math.round((done / RESOURCES.length) * 100);
-      ctx.fillStyle = '#60A5FA';
-      ctx.font = 'bold 18px monospace';
-      ctx.fillText('ANANTH B.TECH HUB  //  ENGINEERING ROADMAP', 72, 92);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 52px sans-serif';
-      ctx.fillText('Engineering Progress', 72, 168);
-      ctx.fillStyle = '#98A8C8';
-      ctx.font = '20px monospace';
-      ctx.fillText(`${done} / ${RESOURCES.length} verified free university courses completed`, 72, 212);
 
-      ctx.fillStyle = '#60A5FA';
-      ctx.font = 'bold 88px monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(pct + '%', 1124, 174);
-      ctx.textAlign = 'left';
+      if (isDoom) {
+        // Deep Obsidian base + subtle radial emerald ambient glow (no gridlines)
+        ctx.fillStyle = '#050807';
+        ctx.fillRect(0, 0, 1200, 630);
+        const rad = ctx.createRadialGradient(220, 140, 20, 220, 140, 560);
+        rad.addColorStop(0, 'rgba(0, 230, 118, 0.14)');
+        rad.addColorStop(1, 'rgba(5, 8, 7, 0)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, 1200, 630);
 
-      ctx.fillStyle = '#0E1733';
-      ctx.fillRect(72, 246, 1052, 18);
-      if (pct > 0) {
-        const g = ctx.createLinearGradient(72, 0, 1124, 0);
-        g.addColorStop(0, '#1788FF'); g.addColorStop(1, '#FFD24A');
-        ctx.fillStyle = g;
-        ctx.fillRect(72, 246, Math.max(20, (1052 * pct) / 100), 18);
+        // Elevated Surface sharp frame
+        ctx.fillStyle = '#0B110E';
+        ctx.fillRect(28, 28, 1144, 574);
+        ctx.strokeStyle = '#1E2924';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(28, 28, 1144, 574);
+        ctx.fillStyle = '#00E676';
+        ctx.fillRect(28, 28, 1144, 5);
+
+        // Metallic steel corner ticks
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 3;
+        [[20,20,1,1],[1180,20,-1,1],[20,610,1,-1],[1180,610,-1,-1]].forEach(([x,y,dx,dy]) => {
+          ctx.beginPath(); ctx.moveTo(x, y + dy * 22); ctx.lineTo(x, y); ctx.lineTo(x + dx * 22, y); ctx.stroke();
+        });
+
+        // Header + DOOMSDAY EDITION • DEC 2026 badge
+        ctx.fillStyle = '#00E676';
+        ctx.font = 'bold 17px monospace';
+        ctx.fillText('ANANTH B.TECH HUB  //  ENGINEERING ROADMAP', 72, 86);
+
+        const badgeTxt = 'DOOMSDAY EDITION • DEC 2026';
+        ctx.font = 'bold 15px monospace';
+        const bw = ctx.measureText(badgeTxt).width + 32;
+        ctx.fillStyle = '#050807';
+        ctx.fillRect(1124 - bw, 60, bw, 34);
+        ctx.strokeStyle = '#00E676';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(1124 - bw, 60, bw, 34);
+        ctx.fillStyle = '#00E676';
+        ctx.textAlign = 'center';
+        ctx.fillText(badgeTxt, 1124 - bw / 2, 82);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#F1F5F9';
+        ctx.font = 'bold 52px sans-serif';
+        ctx.fillText('Engineering Progress', 72, 166);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '20px monospace';
+        ctx.fillText(`${done} / ${RESOURCES.length} verified free university courses completed`, 72, 210);
+
+        ctx.fillStyle = '#00E676';
+        ctx.font = 'bold 88px monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(pct + '%', 1124, 184);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#1E2924';
+        ctx.fillRect(72, 246, 1052, 16);
+        if (pct > 0) {
+          const g = ctx.createLinearGradient(72, 0, 1124, 0);
+          g.addColorStop(0, '#10B981'); g.addColorStop(1, '#00E676');
+          ctx.fillStyle = g;
+          ctx.fillRect(72, 246, Math.max(20, (1052 * pct) / 100), 16);
+        }
+
+        ['core', 'mech', 'systems', 'cyber', 'ai', 'space'].forEach((tid, i) => {
+          const col = i < 3 ? 0 : 1;
+          const row = i < 3 ? i : i - 3;
+          const x = col === 0 ? 72 : 624;
+          const y = 318 + row * 72;
+          const td = trackDone(tid, false), tt = trackCount(tid, false);
+          ctx.fillStyle = '#F1F5F9'; ctx.font = 'bold 18px sans-serif';
+          ctx.fillText(trackLabel(tid), x, y);
+          ctx.fillStyle = '#00E676'; ctx.font = 'bold 16px monospace'; ctx.textAlign = 'right';
+          ctx.fillText(`${td}/${tt}`, x + 480, y); ctx.textAlign = 'left';
+          ctx.fillStyle = '#1E2924'; ctx.fillRect(x, y + 12, 480, 10);
+          if (td > 0) { ctx.fillStyle = '#10B981'; ctx.fillRect(x, y + 12, (480 * td) / tt, 10); }
+        });
+
+        ctx.fillStyle = '#94A3B8'; ctx.font = '15px monospace';
+        ctx.fillText('Ananth B.Tech Hub  ·  DOOMSDAY EDITION DEC 2026  ·  @ananthetech', 72, 570);
+      } else {
+        ctx.fillStyle = '#0B1A36';
+        ctx.fillRect(0, 0, 1200, 630);
+        ctx.strokeStyle = 'rgba(27,141,255,0.12)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < 1200; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 630); ctx.stroke(); }
+        for (let y = 0; y < 630; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke(); }
+        ctx.strokeStyle = '#1B8DFF';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(28, 28, 1144, 574);
+
+        ctx.fillStyle = '#60A5FA';
+        ctx.font = 'bold 18px monospace';
+        ctx.fillText('ANANTH B.TECH HUB  //  ENGINEERING ROADMAP', 72, 92);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 52px sans-serif';
+        ctx.fillText('Engineering Progress', 72, 168);
+        ctx.fillStyle = '#98A8C8';
+        ctx.font = '20px monospace';
+        ctx.fillText(`${done} / ${RESOURCES.length} verified free university courses completed`, 72, 212);
+
+        ctx.fillStyle = '#60A5FA';
+        ctx.font = 'bold 88px monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(pct + '%', 1124, 174);
+        ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#0E1733';
+        ctx.fillRect(72, 246, 1052, 18);
+        if (pct > 0) {
+          const g = ctx.createLinearGradient(72, 0, 1124, 0);
+          g.addColorStop(0, '#1788FF'); g.addColorStop(1, '#FFD24A');
+          ctx.fillStyle = g;
+          ctx.fillRect(72, 246, Math.max(20, (1052 * pct) / 100), 18);
+        }
+
+        ['core', 'mech', 'systems', 'cyber', 'ai', 'space'].forEach((tid, i) => {
+          const col = i < 3 ? 0 : 1;
+          const row = i < 3 ? i : i - 3;
+          const x = col === 0 ? 72 : 624;
+          const y = 318 + row * 72;
+          const td = trackDone(tid, false), tt = trackCount(tid, false);
+          ctx.fillStyle = '#EDF2FA'; ctx.font = 'bold 18px sans-serif';
+          ctx.fillText(trackLabel(tid), x, y);
+          ctx.fillStyle = '#60A5FA'; ctx.font = 'bold 16px monospace'; ctx.textAlign = 'right';
+          ctx.fillText(`${td}/${tt}`, x + 480, y); ctx.textAlign = 'left';
+          ctx.fillStyle = '#0E1733'; ctx.fillRect(x, y + 12, 480, 10);
+          if (td > 0) { ctx.fillStyle = '#1B8DFF'; ctx.fillRect(x, y + 12, (480 * td) / tt, 10); }
+        });
+
+        ctx.fillStyle = '#98A8C8'; ctx.font = '15px monospace';
+        ctx.fillText('Ananth B.Tech Hub  ·  ananthetech@gmail.com  ·  @ananthetech', 72, 570);
       }
 
-      ['core', 'mech', 'systems', 'cyber', 'ai', 'space'].forEach((tid, i) => {
-        const col = i < 3 ? 0 : 1;
-        const row = i < 3 ? i : i - 3;
-        const x = col === 0 ? 72 : 624;
-        const y = 318 + row * 72;
-        const td = trackDone(tid, false), tt = trackCount(tid, false);
-        ctx.fillStyle = '#EDF2FA'; ctx.font = 'bold 18px sans-serif';
-        ctx.fillText(trackLabel(tid), x, y);
-        ctx.fillStyle = '#60A5FA'; ctx.font = 'bold 16px monospace'; ctx.textAlign = 'right';
-        ctx.fillText(`${td}/${tt}`, x + 480, y); ctx.textAlign = 'left';
-        ctx.fillStyle = '#0E1733'; ctx.fillRect(x, y + 12, 480, 10);
-        if (td > 0) { ctx.fillStyle = '#1B8DFF'; ctx.fillRect(x, y + 12, (480 * td) / tt, 10); }
-      });
-
-      ctx.fillStyle = '#98A8C8'; ctx.font = '15px monospace';
-      ctx.fillText('Ananth B.Tech Hub  ·  ananthetech@gmail.com  ·  @ananthetech', 72, 570);
-
       const a = document.createElement('a');
-      a.download = 'Ananth-E-Tech-Progress-Card.png';
+      a.download = isDoom ? 'Ananth-BTech-Hub-Doomsday-Progress.png' : 'Ananth-E-Tech-Progress-Card.png';
       a.href = c.toDataURL('image/png');
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      window.AnanthApp.toast('Progress card downloaded');
+      window.AnanthApp.toast(isDoom ? 'Doomsday progress card downloaded' : 'Progress card downloaded');
     }
 
     // Event bindings

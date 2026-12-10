@@ -5,14 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ananth B.Tech Hub: free courses, labs, interview and GATE prep</title>
   <meta name="description" content="A free B.Tech roadmap: 24 verified university courses by branch and year, three Basic Labs, Interview Prep and GATE Prep. Progress is saved on your device.">
-  <meta name="theme-color" content="#f3f6f9">
+  <meta name="theme-color" content="#050807">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
-  <script>try{if(JSON.parse(localStorage.getItem('ananth_btech_theme_v3'))==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="stylesheet" href="./doomsday.css">
+  <link rel="stylesheet" href="./playground.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('ananth_btech_theme_v4'))||'doomsday';if(t==='doomsday')document.documentElement.classList.add('doomsday');else if(t==='odin')document.documentElement.classList.add('odin');else if(t==='dark')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('doomsday')}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="doomsday-strip" role="banner" aria-label="Doomsday Edition countdown">
+    <div class="container doomsday-strip-inner">
+      <span class="doomsday-strip-label"><span class="doomsday-strip-dot" aria-hidden="true"></span>DOOMSDAY EDITION (DEC 10–20) • SURVIVE SEMESTERS, LABS &amp; GATE</span>
+      <span class="doomsday-strip-timer"><span>T-MINUS</span><strong id="doomsdayCountdown">-- : -- : -- : --</strong></span>
+    </div>
+  </div>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="./index.html" data-page-link="home" class="brand-link">
@@ -21,13 +29,18 @@
       </a>
       <nav class="nav-links" id="mainNav" aria-label="Main">
         <a href="./index.html" data-page-link="home" class="nav-link active" aria-current="page">Roadmap</a>
+        <a href="#playground-hub" class="nav-link">Playground</a>
         <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./projects.html" data-page-link="projects" class="nav-link">Projects</a>
         <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
         <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
+        <a href="./debug.html" data-page-link="debug" class="nav-link">Debug</a>
       </nav>
       <div class="nav-actions">
         <button id="quickJumpBtn" type="button" class="icon-btn" aria-label="Search the hub"><span class="label">Search</span><span class="kbd-hint">/</span></button>
+        <button id="terminalToggleBtn" type="button" class="icon-btn" aria-label="Open engineering terminal">&gt;_</button>
         <button id="themeToggleBtn" type="button" class="icon-btn">Dark</button>
+        <button id="doomsdayToggleBtn" type="button" class="icon-btn" aria-pressed="true">Doomsday</button>
         <button id="menuBtn" type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="mainNav">Menu</button>
       </div>
     </div>
@@ -44,6 +57,8 @@
               <div class="hero-ctas">
                 <a href="#roadmap-section" class="btn-primary">Browse the 24 courses</a>
                 <a href="./labs.html" data-page-link="labs" class="btn-outline">Try the Basic Labs</a>
+                <button id="openDoomsdayRankBtn" type="button" class="btn-doomsday">Get your Doomsday Rank</button>
+                <a href="#playground-hub" class="btn-outline">Open Playground</a>
               </div>
             </div>
           </div>
@@ -73,12 +88,470 @@
         </div>
       </section>
 
+      <section id="playground-hub" class="section band pg-hub" aria-labelledby="pgHubTitle">
+        <div class="container">
+          <div class="pg-header">
+            <div>
+              <div id="pgRealmKicker" class="pg-kicker"><span class="pg-kicker-dot" aria-hidden="true"></span>EXPERIENCE / PLAYGROUND · DOOM REALM</div>
+              <h2 id="pgHubTitle" class="section-title">Zero-pressure dopamine lab</h2>
+              <p id="pgRealmSub" class="pg-sub">Zero coding required. Test your reflexes, unlock your campus tarot persona, tap-to-breach classified access, or forge a dual-realm squad card — each with its own collectible 9:16 Instagram Story art.</p>
+            </div>
+            <div class="pg-header-right">
+              <button id="pgSfxToggle" type="button" class="pg-sfx-btn" aria-pressed="true">SFX: ON</button>
+              <span class="pg-badge-pill">YOU VS. YOU • ZERO LEADERBOARDS</span>
+            </div>
+          </div>
+
+          <div class="pg-tabs" role="tablist" aria-label="Playground modules">
+            <button type="button" class="pg-tab is-active" role="tab" aria-selected="true" data-pg-slot="0">
+              <span class="pg-tab-num" data-tab-num>01 · REFLEX</span>
+              <span class="pg-tab-title" data-tab-title>Instinct Reflex Arena</span>
+              <span class="pg-tab-meta" data-tab-meta>F1 optical lights · Personal Best only</span>
+            </button>
+            <button type="button" class="pg-tab" role="tab" aria-selected="false" data-pg-slot="1">
+              <span class="pg-tab-num" data-tab-num>02 · PERSONA</span>
+              <span class="pg-tab-title" data-tab-title>Campus Chaos Persona</span>
+              <span class="pg-tab-meta" data-tab-meta>5 relatable B.Tech choices · Tarot card</span>
+            </button>
+            <button type="button" class="pg-tab" role="tab" aria-selected="false" data-pg-slot="2">
+              <span class="pg-tab-num" data-tab-num>03 · OVERRIDE</span>
+              <span class="pg-tab-title" data-tab-title>Tap-to-Breach Access</span>
+              <span class="pg-tab-meta" data-tab-meta>4s rapid tap · Classified dossier</span>
+            </button>
+            <button type="button" class="pg-tab" role="tab" aria-selected="false" data-pg-slot="3">
+              <span class="pg-tab-num" data-tab-num>04 · ALLIANCE</span>
+              <span class="pg-tab-title" data-tab-title>Squad Synergy</span>
+              <span class="pg-tab-meta" data-tab-meta>Positive duo hype · Eclipse split art</span>
+            </button>
+          </div>
+
+          <div class="pg-stage">
+            <!-- ==================== DOOM MODE 4 GAMES ==================== -->
+            <!-- DOOM 1: INSTINCT REFLEX ARENA -->
+            <div id="pg-panel-reflex" class="pg-panel is-active" data-realm-panel="doom" data-slot-panel="0" role="tabpanel">
+              <div class="pg-panel-top">
+                <div>
+                  <h3 class="pg-panel-title">Instinct Reflex Arena</h3>
+                  <p class="pg-panel-desc">Watch the 5 start lights arm. The instant they flash, tap the pad or hit Space. Purely You vs. Your Own Best.</p>
+                </div>
+                <div class="pg-stat-row">
+                  <div class="pg-stat-chip">PERSONAL BEST <strong id="pgReflexPB">—</strong></div>
+                  <div class="pg-stat-chip">LAST RUN <strong id="pgReflexLast">—</strong></div>
+                </div>
+              </div>
+
+              <div class="pg-form-grid">
+                <div>
+                  <label class="field-label" for="pgReflexName">Your Name (for your 9:16 Story Card)</label>
+                  <input id="pgReflexName" type="text" class="pg-input" maxlength="24" placeholder="e.g., Arjun">
+                  <div id="pgReflexNameHint" class="pg-input-hint" role="alert"></div>
+                </div>
+              </div>
+
+              <div id="pgReflexPad" class="pg-reflex-pad" data-state="idle" role="button" tabindex="0" aria-label="Instinct reflex test pad">
+                <div class="pg-lights" aria-hidden="true">
+                  <span class="pg-light"></span><span class="pg-light"></span><span class="pg-light"></span><span class="pg-light"></span><span class="pg-light"></span>
+                </div>
+                <div id="pgReflexReadout" class="pg-reflex-readout">TAP TO ARM</div>
+                <p id="pgReflexHint" class="pg-reflex-hint">Tap anywhere inside this arena (or press Space) to start the 5-light sequence.</p>
+                <canvas id="pgReflexScope" class="pg-scope-canvas" aria-hidden="true"></canvas>
+              </div>
+
+              <div id="pgReflexResult" class="pg-result-box hidden" aria-live="polite">
+                <div class="pg-result-kicker">TELEMETRY LOCKED // YOU VS. YOU</div>
+                <div id="pgReflexResTitle" class="pg-result-title">184ms — New Personal Best</div>
+                <p id="pgReflexResDesc" class="pg-result-desc"></p>
+                <div class="pg-actions">
+                  <button id="pgReflexCardBtn" type="button" class="pg-btn-accent">Download 9:16 Reflex Story Card</button>
+                  <button id="pgReflexRetryBtn" type="button" class="btn-outline btn-sm">Run Again</button>
+                </div>
+                <div class="pg-bridge">
+                  <span id="pgReflexBridgeText">Your nervous system took 184ms. Bare-metal C++ systems execute in microseconds —</span>
+                  <a href="#roadmap-section">Explore how →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- DOOM 2: CAMPUS CHAOS PERSONA -->
+            <div id="pg-panel-chaos" class="pg-panel" data-realm-panel="doom" data-slot-panel="1" role="tabpanel">
+              <div class="pg-panel-top">
+                <div>
+                  <h3 class="pg-panel-title">Campus Chaos Persona</h3>
+                  <p class="pg-panel-desc">Five quick, real-life 1st-year B.Tech moments. Zero technical jargon — just pure campus survival instinct.</p>
+                </div>
+              </div>
+
+              <div id="pgChaosIntro">
+                <div class="pg-form-grid">
+                  <div>
+                    <label class="field-label" for="pgChaosName">Your Name (for your Tarot Story Card)</label>
+                    <input id="pgChaosName" type="text" class="pg-input" maxlength="24" placeholder="e.g., Priya">
+                    <div id="pgChaosNameHint" class="pg-input-hint" role="alert"></div>
+                  </div>
+                </div>
+                <button id="pgChaosStartBtn" type="button" class="pg-btn-accent">Reveal My Campus Persona</button>
+              </div>
+
+              <div id="pgChaosQuiz" class="hidden">
+                <div class="pg-quiz-progress" aria-hidden="true"><div id="pgChaosProg" class="pg-quiz-progress-fill"></div></div>
+                <div id="pgChaosStep" class="pg-q-step">SCENARIO 1 OF 5</div>
+                <h4 id="pgChaosQ" class="pg-q-text"></h4>
+                <div id="pgChaosChoices" class="pg-choices"></div>
+                <div id="pgChaosReact" class="pg-react-flash" aria-live="polite"></div>
+              </div>
+
+              <div id="pgChaosResult" class="pg-result-box hidden" aria-live="polite">
+                <div class="pg-result-kicker">CAMPUS ARCANA UNLOCKED</div>
+                <div id="pgChaosResTitle" class="pg-result-title"></div>
+                <p id="pgChaosResDesc" class="pg-result-desc"></p>
+                <div class="pg-actions">
+                  <button id="pgChaosCardBtn" type="button" class="pg-btn-accent">Download 9:16 Tarot Story Card</button>
+                  <button id="pgChaosRetakeBtn" type="button" class="btn-outline btn-sm">Play Again</button>
+                </div>
+                <div class="pg-bridge">
+                  <span>Behind every great strategist is a solid blueprint —</span>
+                  <a href="#roadmap-section">Peek at your branch roadmap →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- DOOM 3: TAP-TO-BREACH CLASSIFIED ACCESS -->
+            <div id="pg-panel-breach" class="pg-panel" data-realm-panel="doom" data-slot-panel="2" role="tabpanel">
+              <div class="pg-panel-top">
+                <div>
+                  <h3 class="pg-panel-title">Tap-to-Breach Classified Access</h3>
+                  <p class="pg-panel-desc">Enter your name and tap rapidly on the override pad (or mash any keys on desktop) for 4 seconds to unlock your Classified Clearance Dossier.</p>
+                </div>
+              </div>
+
+              <div class="pg-form-grid">
+                <div>
+                  <label class="field-label" for="pgBreachName">Operator Name</label>
+                  <input id="pgBreachName" type="text" class="pg-input" maxlength="24" placeholder="e.g., Karthik">
+                  <div id="pgBreachNameHint" class="pg-input-hint" role="alert"></div>
+                </div>
+              </div>
+
+              <div id="pgBreachPad" class="pg-breach-pad" role="button" tabindex="0" aria-label="Tap rapidly to breach classified access">
+                <canvas id="pgBreachCanvas" class="pg-breach-canvas" aria-hidden="true"></canvas>
+                <div class="pg-breach-overlay">
+                  <div class="pg-breach-top">
+                    <span>OVERRIDE SEQUENCE // ZERO-CODE ILLUSION</span>
+                    <span id="pgBreachTimer">4.0s</span>
+                  </div>
+                  <div class="pg-breach-center">
+                    <div id="pgBreachPct" class="pg-breach-pct">TAP RAPIDLY</div>
+                    <div id="pgBreachLog" class="pg-breach-log">Tap screen or mash any keys to accelerate the 60fps override...</div>
+                  </div>
+                  <div class="pg-breach-bar" aria-hidden="true"><div id="pgBreachBar" class="pg-breach-bar-fill"></div></div>
+                </div>
+              </div>
+
+              <div id="pgBreachResult" class="pg-result-box hidden" aria-live="polite">
+                <div class="pg-result-kicker">TOP-SECRET DOSSIER AUTHENTICATED</div>
+                <div id="pgBreachResTitle" class="pg-result-title"></div>
+                <p id="pgBreachResDesc" class="pg-result-desc"></p>
+                <div class="pg-actions">
+                  <button id="pgBreachCardBtn" type="button" class="pg-btn-accent">Download 9:16 Dossier Story Card</button>
+                  <button id="pgBreachAgainBtn" type="button" class="btn-outline btn-sm">Breach Again</button>
+                </div>
+                <div class="pg-bridge">
+                  <span>Zero lag, pure vanilla code —</span>
+                  <a href="./labs.html" data-page-link="labs">Want to see how this 60fps illusion runs? →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- DOOM 4: SQUAD SYNERGY GENERATOR -->
+            <div id="pg-panel-squad" class="pg-panel" data-realm-panel="doom" data-slot-panel="3" role="tabpanel">
+              <div class="pg-panel-top">
+                <div>
+                  <h3 class="pg-panel-title">Squad Synergy Generator</h3>
+                  <p class="pg-panel-desc">Pair up with your roommate or bench partner. Strictly positive teamwork vibes — zero comparisons, zero rivalry.</p>
+                </div>
+              </div>
+
+              <div class="pg-squad-grid">
+                <div class="pg-squad-card">
+                  <label class="field-label" for="pgSquadNameA">Your Name</label>
+                  <input id="pgSquadNameA" type="text" class="pg-input" maxlength="22" placeholder="e.g., Rohan">
+                  <div id="pgSquadNameAHint" class="pg-input-hint" role="alert"></div>
+                  <label class="field-label" for="pgSquadVibeA">Your Vibe</label>
+                  <select id="pgSquadVibeA" class="select">
+                    <option value="Midnight Strategist">Midnight Strategist</option>
+                    <option value="Quiet Architect">Quiet Architect</option>
+                    <option value="Clutch Problem Solver">Clutch Problem Solver</option>
+                    <option value="Calm Anchor">Calm Anchor</option>
+                  </select>
+                  <div class="pg-realm-picker" role="group" aria-label="Your realm">
+                    <button type="button" class="pg-realm-pill is-doom is-selected" data-slot="a" data-realm="doom">Doom Emerald</button>
+                    <button type="button" class="pg-realm-pill is-odin" data-slot="a" data-realm="odin">Odin Gold</button>
+                  </div>
+                </div>
+
+                <div class="pg-squad-card">
+                  <label class="field-label" for="pgSquadNameB">Friend / Roommate Name</label>
+                  <input id="pgSquadNameB" type="text" class="pg-input" maxlength="22" placeholder="e.g., Vikram">
+                  <div id="pgSquadNameBHint" class="pg-input-hint" role="alert"></div>
+                  <label class="field-label" for="pgSquadVibeB">Friend's Vibe</label>
+                  <select id="pgSquadVibeB" class="select">
+                    <option value="Chaos Catalyst">Chaos Catalyst</option>
+                    <option value="2 AM Chai Fuel">2 AM Chai Fuel</option>
+                    <option value="Bold Improviser">Bold Improviser</option>
+                    <option value="Always Got Backup">Always Got Backup</option>
+                  </select>
+                  <div class="pg-realm-picker" role="group" aria-label="Friend realm">
+                    <button type="button" class="pg-realm-pill is-doom" data-slot="b" data-realm="doom">Doom Emerald</button>
+                    <button type="button" class="pg-realm-pill is-odin is-selected" data-slot="b" data-realm="odin">Odin Gold</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pg-actions">
+                <button id="pgSquadGenBtn" type="button" class="pg-btn-accent">Forge Squad Synergy</button>
+              </div>
+
+              <div id="pgSquadResult" class="pg-result-box hidden" aria-live="polite">
+                <div class="pg-result-kicker">POSITIVE ALLIANCE // ZERO CLASH</div>
+                <div id="pgSquadResTitle" class="pg-result-title"></div>
+                <p id="pgSquadResDesc" class="pg-result-desc"></p>
+                <div id="pgSquadMetrics" class="pg-synergy-bars"></div>
+                <div class="pg-actions">
+                  <button id="pgSquadCardBtn" type="button" class="pg-btn-gold">Download 9:16 Dual-Realm Story Card</button>
+                </div>
+                <div class="pg-bridge">
+                  <span>Great duos build legendary projects together —</span>
+                  <a href="./projects.html" data-page-link="projects">Explore 4-step Project Blueprints →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==================== ODIN MODE 4 EXCLUSIVE GAMES ==================== -->
+            <!-- ODIN 1: BIFROST STRIKE (3-ROUND PRECISION ORBIT RING) -->
+            <div id="pg-panel-bifrost" class="pg-panel" data-realm-panel="odin" data-slot-panel="0" role="tabpanel">
+              <div class="pg-panel-top">
+                <div>
+                  <h3 class="pg-panel-title">Bifrost Strike</h3>
+                  <p class="pg-panel-desc">3 escalating rounds of pure orbital timing across the golden Norse astrolabe.</p>
+                </div>
+                <div class="pg-stat-row">
+                  <div class="pg-stat-chip">BEST PRECISION <strong id="pgBifrostPB">—</strong></div>
+                  <div class="pg-stat-chip">ROUND <strong id="pgBifrostRound">1 / 3</strong></div>
+                </div>
+              </div>
+
+              <div class="pg-how-bar">
+                <span class="pg-how-tag">HOW TO PLAY</span>
+                <span>Tap or press Space the instant the lightning orb hits the golden gate.</span>
+              </div>
+
+              <div class="pg-form-grid">
+                <div>
+                  <label class="field-label" for="pgBifrostName">Your Name (for your Astrolabe Story Card)</label>
+                  <input id="pgBifrostName" type="text" class="pg-input" maxlength="24" placeholder="e.g., Arjun">
+                  <div id="pgBifrostNameHint" class="pg-input-hint" role="alert"></div>
+                </div>
+              </div>
+
+              <div id="pgBifrostArena" class="pg-odin-arena" role="button" tabindex="0" aria-label="Bifrost Strike orbit ring">
+                <canvas id="pgBifrostCanvas" class="pg-odin-canvas" width="340" height="340"></canvas>
+                <div id="pgBifrostStatus" class="pg-odin-status">TAP RING OR PRESS SPACE TO LAUNCH ROUND 1</div>
+              </div>
+
+              <div id="pgBifrostResult" class="pg-result-box hidden" aria-live="polite">
+                <div class="pg-result-kicker">BIFROST ALIGNMENT COMPLETE</div>
+                <div id="pgBifrostResTitle" class="pg-result-title"></div>
+                <p id="pgBifrostResDesc" class="pg-result-desc"></p>
+                <div class="pg-actions">
+                  <button id="pgBifrostCardBtn" type="button" class="pg-btn-accent">Download 9:16 Astrolabe Story Card</button>
+                  <button id="pgBifrostRetryBtn" type="button" class="btn-outline btn-sm">Run 3 Rounds Again</button>
+                </div>
+                <div class="pg-bridge">
+                  <span>Precision timing drives every CPU clock cycle —</span>
+                  <a href="./labs.html#logic" data-page-link="labs">Explore Digital Logic →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- ODIN 2: VALHALLA RUNE ECHO (GOLDEN LIGHTNING MEMORY GRID) -->
+            <div id="pg-panel-valhalla" class="pg-panel" data-realm-panel="odin" data-slot-panel="1" role="tabpanel">
+              <div class="pg-panel-top">
+                <div>
+                  <h3 class="pg-panel-title">Valhalla Rune Echo</h3>
+                  <p class="pg-panel-desc">Starts with 3 lightning runes and adds +1 every round. Reach Round 5+ to summon a golden storm pulse.</p>
+                </div>
+                <div class="pg-stat-row">
+                  <div class="pg-stat-chip">BEST ROUND <strong id="pgValhallaPB">—</strong></div>
+                  <div class="pg-stat-chip">CURRENT <strong id="pgValhallaRound">ROUND 1</strong></div>
+                </div>
+              </div>
+
+              <div class="pg-how-bar">
+                <span class="pg-how-tag">HOW TO PLAY</span>
+                <span>Watch the runes strike with lightning, then tap them back in the same order.</span>
+              </div>
+
+              <div class="pg-form-grid">
+                <div>
+                  <label class="field-label" for="pgValhallaName">Your Name (for your Monolith Story Card)</label>
+                  <input id="pgValhallaName" type="text" class="pg-input" maxlength="24" placeholder="e.g., Priya">
+                  <div id="pgValhallaNameHint" class="pg-input-hint" role="alert"></div>
+                </div>
+              </div>
+
+              <div id="pgValhallaArena" class="pg-odin-arena">
+                <div id="pgRuneGrid" class="pg-rune-grid" role="group" aria-label="Valhalla 3 by 3 rune grid">
+                  <button type="button" class="pg-rune-cell" data-rune="0" aria-label="Rune 1">ᚠ</button>
+                  <button type="button" class="pg-rune-cell" data-rune="1" aria-label="Rune 2">ᚢ</button>
+                  <button type="button" class="pg-rune-cell" data-rune="2" aria-label="Rune 3">ᚦ</button>
+                  <button type="button" class="pg-rune-cell" data-rune="3" aria-label="Rune 4">ᚨ</button>
+                  <button type="button" class="pg-rune-cell" data-rune="4" aria-label="Rune 5">ᚱ</button>
+                  <button type="button" class="pg-rune-cell" data-rune="5" aria-label="Rune 6">ᚲ</button>
+                  <button type="button" class="pg-rune-cell" data-rune="6" aria-label="Rune 7">ᚷ</button>
+                  <button type="button" class="pg-rune-cell" data-rune="7" aria-label="Rune 8">ᚹ</button>
+                  <button type="button" class="pg-rune-cell" data-rune="8" aria-label="Rune 9">ᚺ</button>
+                </div>
+                <div id="pgValhallaStatus" class="pg-odin-status">PRESS START TO AWAKEN THE RUNES</div>
+                <button id="pgValhallaStartBtn" type="button" class="pg-btn-accent">Start Rune Sequence</button>
+              </div>
+
+              <div id="pgValhallaResult" class="pg-result-box hidden" aria-live="polite">
+                <div class="pg-result-kicker">VALHALLA ECHO RECORDED</div>
+                <div id="pgValhallaResTitle" class="pg-result-title"></div>
+                <p id="pgValhallaResDesc" class="pg-result-desc"></p>
+                <div class="pg-actions">
+                  <button id="pgValhallaCardBtn" type="button" class="pg-btn-accent">Download 9:16 Monolith Story Card</button>
+                  <button id="pgValhallaRetryBtn" type="button" class="btn-outline btn-sm">Play Again</button>
+                </div>
+                <div class="pg-bridge">
+                  <span>Your short-term recall works like L1 CPU cache —</span>
+                  <a href="./labs.html#bitwise" data-page-link="labs">Try the 8-Bit Register Lab →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- ODIN 3: ODINFORCE SURGE (HOLD-TO-CHARGE STORM CORE) -->
+            <div id="pg-panel-odinforce" class="pg-panel" data-realm-panel="odin" data-slot-panel="2" role="tabpanel">
+              <div class="pg-panel-top">
+                <div>
+                  <h3 class="pg-panel-title">Odinforce Surge</h3>
+                  <p class="pg-panel-desc">Hold to build raw golden thunder inside the storm core and release inside the glowing Peak Zone (78%–94%).</p>
+                </div>
+                <div class="pg-stat-row">
+                  <div class="pg-stat-chip">BEST PEAK <strong id="pgOdinforcePB">—</strong></div>
+                </div>
+              </div>
+
+              <div class="pg-how-bar">
+                <span class="pg-how-tag">HOW TO PLAY</span>
+                <span>Enter your name, press &amp; hold the core to build thunder, release inside the Peak Zone.</span>
+              </div>
+
+              <div class="pg-form-grid">
+                <div>
+                  <label class="field-label" for="pgOdinforceName">Your Name (for your Sovereign Crest Card)</label>
+                  <input id="pgOdinforceName" type="text" class="pg-input" maxlength="24" placeholder="e.g., Karthik">
+                  <div id="pgOdinforceNameHint" class="pg-input-hint" role="alert"></div>
+                </div>
+              </div>
+
+              <div id="pgOdinforceArena" class="pg-odin-arena is-hold-pad" role="button" tabindex="0" aria-label="Press and hold storm core to charge">
+                <canvas id="pgOdinforceCanvas" class="pg-odin-canvas" width="340" height="340"></canvas>
+                <div id="pgOdinforceStatus" class="pg-odin-status">PRESS &amp; HOLD CORE (OR HOLD SPACE) TO BUILD THUNDER</div>
+              </div>
+
+              <div id="pgOdinforceResult" class="pg-result-box hidden" aria-live="polite">
+                <div class="pg-result-kicker">ASGARDIAN SOVEREIGN CREST FORGED</div>
+                <div id="pgOdinforceResTitle" class="pg-result-title"></div>
+                <p id="pgOdinforceResDesc" class="pg-result-desc"></p>
+                <div class="pg-actions">
+                  <button id="pgOdinforceCardBtn" type="button" class="pg-btn-accent">Download 9:16 Storm Crest Card</button>
+                  <button id="pgOdinforceRetryBtn" type="button" class="btn-outline btn-sm">Charge Again</button>
+                </div>
+                <div class="pg-bridge">
+                  <span>Charge builds and discharges just like a capacitor —</span>
+                  <a href="./labs.html#hardware" data-page-link="labs">Open Lab 3 Circuits →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- ODIN 4: ALLFATHER'S VERDICT (INSTANT CAMPUS ORACLE WHEEL) -->
+            <div id="pg-panel-verdict" class="pg-panel" data-realm-panel="odin" data-slot-panel="3" role="tabpanel">
+              <div class="pg-panel-top">
+                <div>
+                  <h3 class="pg-panel-title">Allfather's Verdict</h3>
+                  <p class="pg-panel-desc">Spin the 3-ring golden Norse compass to receive a royal personalized decree for any B.Tech dilemma.</p>
+                </div>
+              </div>
+
+              <div class="pg-how-bar">
+                <span class="pg-how-tag">HOW TO PLAY</span>
+                <span>Pick a campus dilemma or type your own, then summon Odin's decree.</span>
+              </div>
+
+              <div class="pg-chip-row" role="group" aria-label="Quick campus dilemmas">
+                <button type="button" class="pg-chip-btn is-selected" data-dilemma="8 AM class vs Sleep">8 AM class vs Sleep</button>
+                <button type="button" class="pg-chip-btn" data-dilemma="Start coding tonight?">Start coding tonight?</button>
+                <button type="button" class="pg-chip-btn" data-dilemma="Last-night exam prep">Last-night exam prep</button>
+                <button type="button" class="pg-chip-btn" data-dilemma="Mess vs Canteen">Mess vs Canteen</button>
+              </div>
+
+              <div class="pg-form-grid">
+                <div>
+                  <label class="field-label" for="pgVerdictName">Your Name</label>
+                  <input id="pgVerdictName" type="text" class="pg-input" maxlength="24" placeholder="e.g., Rohan">
+                  <div id="pgVerdictNameHint" class="pg-input-hint" role="alert"></div>
+                </div>
+                <div>
+                  <label class="field-label" for="pgVerdictDilemma">Campus Dilemma</label>
+                  <input id="pgVerdictDilemma" type="text" class="pg-input" maxlength="48" value="8 AM class vs Sleep" placeholder="Type any B.Tech dilemma...">
+                </div>
+              </div>
+
+              <div id="pgVerdictArena" class="pg-odin-arena">
+                <canvas id="pgVerdictCanvas" class="pg-odin-canvas" width="320" height="320"></canvas>
+                <button id="pgVerdictSpinBtn" type="button" class="pg-btn-accent">Summon Decree</button>
+              </div>
+
+              <div id="pgVerdictResult" class="pg-result-box hidden" aria-live="polite">
+                <div class="pg-result-kicker">ROYAL DECREE SEALED</div>
+                <div id="pgVerdictResTitle" class="pg-result-title"></div>
+                <p id="pgVerdictResDesc" class="pg-result-desc"></p>
+                <div class="pg-actions">
+                  <button id="pgVerdictCardBtn" type="button" class="pg-btn-gold">Download 9:16 Royal Decree Card</button>
+                </div>
+                <div class="pg-bridge">
+                  <span>Every legend needs a map —</span>
+                  <a href="#roadmap-section">Peek at your branch roadmap →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9:16 Story Card Preview & PNG Export Modal -->
+      <div id="pgCardModal" class="pg-modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pgModalTitle">
+        <div class="pg-modal-box">
+          <div class="pg-modal-head">
+            <span id="pgModalTitle" class="pg-modal-title">9:16 STORY CARD (1080×1920)</span>
+            <button id="pgModalClose" type="button" class="pg-modal-close" aria-label="Close preview">✕</button>
+          </div>
+          <div class="pg-card-frame">
+            <img id="pgModalImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Generated 9:16 Instagram Story Card preview">
+          </div>
+          <div class="pg-modal-actions">
+            <button id="pgModalDownload" type="button" class="pg-btn-accent">Download 1080×1920 PNG</button>
+          </div>
+        </div>
+      </div>
+
       <section class="section">
         <div class="container">
           <div class="section-head">
             <div>
               <h2 class="section-title">Practise, prepare, then sit the exam</h2>
-              <p class="section-desc">Three tools that work in your browser, with nothing to install and no login.</p>
+              <p class="section-desc">Five tools that work in your browser, with nothing to install and no login.</p>
             </div>
           </div>
           <div class="doors">
@@ -95,6 +568,16 @@
             <a href="./gate.html" data-page-link="gate" class="door" style="--c:#0b7a55">
               <h3>GATE Prep</h3>
               <p>The syllabus for your branch, subject weightage, previous year papers and formula notes you can download as a PDF.</p>
+              <span class="go" aria-hidden="true">→</span>
+            </a>
+            <a href="./projects.html" data-page-link="projects" class="door" style="--c:#047857">
+              <h3>Project Blueprints</h3>
+              <p>Resume-worthy Minor and Major engineering projects for ECE, CSE, EEE and Mechanical, complete with system architecture flows and 4-step build roadmaps.</p>
+              <span class="go" aria-hidden="true">→</span>
+            </a>
+            <a href="./debug.html" data-page-link="debug" class="door" style="--c:#0f766e">
+              <h3>Debug the Trap Arena</h3>
+              <p>Interactive placement and GATE trap questions on C/C++ pointers, bitwise operations, memory layout, and core ECE circuits with instant 2-line explanations.</p>
               <span class="go" aria-hidden="true">→</span>
             </a>
           </div>
@@ -208,6 +691,7 @@
       <nav class="filter-row" aria-label="Footer">
         <a href="./index.html" data-page-link="home" class="nav-link">Roadmap</a>
         <a href="./labs.html" data-page-link="labs" class="nav-link">Basic Labs</a>
+        <a href="./projects.html" data-page-link="projects" class="nav-link">Projects</a>
         <a href="./placement.html" data-page-link="placement" class="nav-link">Interview Prep</a>
         <a href="./gate.html" data-page-link="gate" class="nav-link">GATE Prep</a>
         <a href="https://mramnaren2511-blip.github.io/" target="_blank" rel="noopener noreferrer" class="nav-link">Ananth E Tech ↗</a>
@@ -215,6 +699,8 @@
     </div>
   </footer>
   <script src="./app.js"></script>
+  <script src="./doomsday.js"></script>
+  <script src="./playground.js"></script>
   <script src="./roadmap.js"></script>
   <script src="./home.js"></script>
 </body>

@@ -2,6 +2,7 @@
    Lab 1 logic gates, Lab 2 8-bit register, Lab 3 resistor colour code and Ohm's law. */
 (function () {
   const NOTES_KEY = 'ananth_lab_notes_v2';
+  const STATE_KEY = 'ananth_lab_state_v1';
 
   function initLabs() {
     const root = document.getElementById('labsWorkbenchRoot');
@@ -10,6 +11,15 @@
     let activeLab = 'logic';
     const LAB_NAMES = { logic: 'Lab 1: logic gates', bitwise: 'Lab 2: 8-bit register', hardware: 'Lab 3: resistors and Ohm\'s law' };
     const notes = window.AnanthApp.getStore(NOTES_KEY, { logic: '', bitwise: '', hardware: '' });
+    const savedState = window.AnanthApp.getStore(STATE_KEY, null);
+    function persistLabState() {
+      window.AnanthApp.setStore(STATE_KEY, {
+        activeLab: activeLab,
+        logic: { gate: logicState.gate, a: logicState.a, b: logicState.b },
+        bitwise: { regA: bitState.regA, regB: bitState.regB, showMask: bitState.showMask },
+        hardware: { b1: hwState.b1, b2: hwState.b2, b3: hwState.b3, tolIdx: hwState.tolIdx, voltage: hwState.voltage, resistance: hwState.resistance }
+      });
+    }
 
     // =========================================================
     // LAB 1: DIGITAL LOGIC & TRUTH TABLE STATE
@@ -143,6 +153,7 @@
       }
 
       document.getElementById('logicExplainText').textContent = logicState.explain;
+      persistLabState();
     }
 
     // =========================================================
@@ -203,6 +214,7 @@
       document.getElementById('outSigned').textContent = String(toSigned8(v));
       document.getElementById('outHex').textContent = toHex8(v);
       document.getElementById('bitExplainText').textContent = bitState.explain;
+      persistLabState();
     }
 
     // =========================================================
@@ -219,6 +231,11 @@
       { name: 'Violet', hex: '#7C3AED', digit: 7, mult: 10000000, tol: '±0.1%' },
       { name: 'Grey',   hex: '#64748B', digit: 8, mult: null },
       { name: 'White',  hex: '#F8FAFC', digit: 9, mult: null }
+    ];
+    const MULT_COLORS = [
+      ...BAND_COLORS.slice(0, 8),
+      { name: 'Gold',   hex: '#D4AF37', digit: null, mult: 0.1 },
+      { name: 'Silver', hex: '#CBD5E1', digit: null, mult: 0.01 }
     ];
     const TOL_COLORS = [
       { name: 'Gold',   hex: '#D4AF37', tol: '±5%' },
@@ -240,11 +257,33 @@
     function formatOhms(ohms) {
       if (ohms >= 1e6) return (ohms / 1e6).toFixed(ohms % 1e6 === 0 ? 0 : 2) + ' MΩ';
       if (ohms >= 1e3) return (ohms / 1e3).toFixed(ohms % 1e3 === 0 ? 0 : 2) + ' kΩ';
+      if (ohms < 1) return ohms.toFixed(2) + ' Ω';
       return (Number.isInteger(ohms) ? ohms : ohms.toFixed(1)) + ' Ω';
     }
 
+    function formatCurrent(amps) {
+      if (!isFinite(amps) || amps <= 0) return '0.00 mA';
+      if (amps >= 1) return `${amps.toFixed(3)} A`;
+      if (amps >= 0.001) return `${(amps * 1000).toFixed(2)} mA`;
+      return `${(amps * 1e6).toFixed(1)} µA`;
+    }
+
+    function formatPower(watts) {
+      if (!isFinite(watts) || watts <= 0) return '0.000 W (0.0 mW)';
+      if (watts >= 1) return `${watts.toFixed(3)} W`;
+      return `${watts.toFixed(3)} W (${(watts * 1000).toFixed(1)} mW)`;
+    }
+
     function ohmsToBands(ohms) {
-      if (!isFinite(ohms) || ohms < 1) return null;
+      if (!isFinite(ohms) || ohms < 0.1) return null;
+      if (ohms < 1) {
+        const rounded = Math.max(10, Math.min(99, Math.round(ohms * 100)));
+        return { b1: Math.floor(rounded / 10), b2: rounded % 10, b3: 9 }; // Silver x0.01
+      }
+      if (ohms < 10) {
+        const rounded = Math.max(10, Math.min(99, Math.round(ohms * 10)));
+        return { b1: Math.floor(rounded / 10), b2: rounded % 10, b3: 8 }; // Gold x0.1
+      }
       let val = ohms;
       let exp = 0;
       while (val >= 100 && exp < 7) {
@@ -271,7 +310,7 @@
       let num = parseFloat(m[1]);
       if (m[2] === 'k') num *= 1000;
       if (m[2] === 'm') num *= 1000000;
-      if (!isFinite(num) || num < 1 || num > 990000000) return null;
+      if (!isFinite(num) || num < 0.1 || num > 990000000) return null;
       return num;
     }
 
@@ -301,23 +340,23 @@
       };
       renderSwatches('swBand1', BAND_COLORS.slice(1), hwState.b1 - 1, 'b1');
       renderSwatches('swBand2', BAND_COLORS, hwState.b2, 'b2');
-      renderSwatches('swBand3', BAND_COLORS.slice(0, 8), hwState.b3, 'b3');
+      renderSwatches('swBand3', MULT_COLORS, hwState.b3, 'b3');
       renderSwatches('swBand4', TOL_COLORS, hwState.tolIdx, 'tol');
 
-      const bandOhms = (hwState.b1 * 10 + hwState.b2) * BAND_COLORS[hwState.b3].mult;
+      const bandOhms = (hwState.b1 * 10 + hwState.b2) * MULT_COLORS[hwState.b3].mult;
       const tolText = TOL_COLORS[hwState.tolIdx].tol;
 
       const wrap = document.getElementById('resistorSvgWrap');
       if (!wrap.firstElementChild) wrap.innerHTML = resistorSvg();
-      [BAND_COLORS[hwState.b1].hex, BAND_COLORS[hwState.b2].hex, BAND_COLORS[hwState.b3].hex, TOL_COLORS[hwState.tolIdx].hex]
+      [BAND_COLORS[hwState.b1].hex, BAND_COLORS[hwState.b2].hex, MULT_COLORS[hwState.b3].hex, TOL_COLORS[hwState.tolIdx].hex]
         .forEach((hex, i) => wrap.querySelector('#rb' + (i + 1)).style.fill = hex);
       document.getElementById('resistorReadout').textContent = `${formatOhms(bandOhms)} ${tolText}`;
-      const names = [BAND_COLORS[hwState.b1].name, BAND_COLORS[hwState.b2].name, BAND_COLORS[hwState.b3].name, TOL_COLORS[hwState.tolIdx].name];
+      const names = [BAND_COLORS[hwState.b1].name, BAND_COLORS[hwState.b2].name, MULT_COLORS[hwState.b3].name, TOL_COLORS[hwState.tolIdx].name];
       document.getElementById('resistorBandNames').textContent = names.map((n, i) => i ? n.toLowerCase() : n).join(', ');
 
       // Sync Ohm's Law inputs
       const V = Math.max(0, Number(hwState.voltage) || 0);
-      const R = Math.max(1, Number(hwState.resistance) || 1);
+      const R = Math.max(0.1, Number(hwState.resistance) || 0.1);
       const I = V / R; // Amps
       const P = V * I; // Watts
 
@@ -326,8 +365,8 @@
       document.getElementById('ohmRSlider').value = Math.min(10000, R);
       document.getElementById('ohmRNum').value = R;
 
-      document.getElementById('ohmCurrentOut').textContent = I >= 1 ? `${I.toFixed(3)} A` : `${(I * 1000).toFixed(2)} mA`;
-      document.getElementById('ohmPowerOut').textContent = P >= 1 ? `${P.toFixed(3)} W` : `${P.toFixed(3)} W (${(P * 1000).toFixed(1)} mW)`;
+      document.getElementById('ohmCurrentOut').textContent = formatCurrent(I);
+      document.getElementById('ohmPowerOut').textContent = formatPower(P);
 
       const badge = document.getElementById('ohmSafetyBadge');
       badge.className = 'safety-badge';
@@ -343,6 +382,7 @@
       }
 
       document.getElementById('hwExplainText').textContent = hwState.explain;
+      persistLabState();
     }
 
     // =========================================================
@@ -366,6 +406,7 @@
         const names = LAB_NAMES;
         lbl.textContent = names[labId] || labId;
       }
+      persistLabState();
     }
 
     // =========================================================
@@ -498,7 +539,7 @@
       const sb1 = e.target.closest('[data-b1]');
       if (sb1) {
         hwState.b1 = Number(sb1.getAttribute('data-b1')) + 1;
-        hwState.resistance = (hwState.b1 * 10 + hwState.b2) * BAND_COLORS[hwState.b3].mult;
+        hwState.resistance = (hwState.b1 * 10 + hwState.b2) * MULT_COLORS[hwState.b3].mult;
         hwState.explain = `Band 1 is now ${BAND_COLORS[hwState.b1].name}. Resistance updated to ${formatOhms(hwState.resistance)}.`;
         renderHardwareLab();
         return;
@@ -506,7 +547,7 @@
       const sb2 = e.target.closest('[data-b2]');
       if (sb2) {
         hwState.b2 = Number(sb2.getAttribute('data-b2'));
-        hwState.resistance = (hwState.b1 * 10 + hwState.b2) * BAND_COLORS[hwState.b3].mult;
+        hwState.resistance = (hwState.b1 * 10 + hwState.b2) * MULT_COLORS[hwState.b3].mult;
         hwState.explain = `Band 2 is now ${BAND_COLORS[hwState.b2].name}. Resistance updated to ${formatOhms(hwState.resistance)}.`;
         renderHardwareLab();
         return;
@@ -514,8 +555,8 @@
       const sb3 = e.target.closest('[data-b3]');
       if (sb3) {
         hwState.b3 = Number(sb3.getAttribute('data-b3'));
-        hwState.resistance = (hwState.b1 * 10 + hwState.b2) * BAND_COLORS[hwState.b3].mult;
-        hwState.explain = `The multiplier is now ${BAND_COLORS[hwState.b3].name} (x${BAND_COLORS[hwState.b3].mult}). Resistance updated to ${formatOhms(hwState.resistance)}.`;
+        hwState.resistance = (hwState.b1 * 10 + hwState.b2) * MULT_COLORS[hwState.b3].mult;
+        hwState.explain = `The multiplier is now ${MULT_COLORS[hwState.b3].name} (x${MULT_COLORS[hwState.b3].mult}). Resistance updated to ${formatOhms(hwState.resistance)}.`;
         renderHardwareLab();
         return;
       }
@@ -590,7 +631,7 @@
         hwState.b2 = bands.b2;
         hwState.b3 = bands.b3;
         hwState.resistance = parsed;
-        hwState.explain = `Decoded ${formatOhms(parsed)} -> ${BAND_COLORS[bands.b1].name}, ${BAND_COLORS[bands.b2].name}, ${BAND_COLORS[bands.b3].name} bands and synced Ohm's Law.`;
+        hwState.explain = `Decoded ${formatOhms(parsed)} -> ${BAND_COLORS[bands.b1].name}, ${BAND_COLORS[bands.b2].name}, ${MULT_COLORS[bands.b3].name} bands and synced Ohm's Law.`;
         renderHardwareLab();
       }
     }
@@ -602,12 +643,12 @@
     // Lab 3 Ohm's Law Sliders & Numeric Inputs
     function updateOhm(v, r) {
       hwState.voltage = Math.max(0, Number(v) || 0);
-      hwState.resistance = Math.max(1, Number(r) || 1);
+      hwState.resistance = Math.max(0.1, Number(r) || 0.1);
       const b = ohmsToBands(hwState.resistance);
       if (b) { hwState.b1 = b.b1; hwState.b2 = b.b2; hwState.b3 = b.b3; }
       const I = hwState.voltage / hwState.resistance;
       const P = hwState.voltage * I;
-      hwState.explain = `At ${hwState.voltage}V across ${formatOhms(hwState.resistance)}: I = ${(I * 1000).toFixed(2)} mA, P = ${P.toFixed(3)} W.`;
+      hwState.explain = `At ${hwState.voltage} V across ${formatOhms(hwState.resistance)}: I = ${formatCurrent(I)}, P = ${formatPower(P)}.`;
       renderHardwareLab();
     }
     document.getElementById('ohmVSlider').addEventListener('input', (e) => updateOhm(e.target.value, hwState.resistance));
@@ -670,10 +711,42 @@
     // Links such as labs.html#bitwise from Quick-Jump or other pages
     window.addEventListener('hashchange', () => window.AnanthSelectLab(window.location.hash));
 
+    if (savedState && typeof savedState === 'object') {
+      if (savedState.logic && GATES.includes(savedState.logic.gate)) {
+        logicState.gate = savedState.logic.gate;
+        logicState.a = savedState.logic.a ? 1 : 0;
+        logicState.b = savedState.logic.b ? 1 : 0;
+        logicState.explain = explainLogic(logicState.gate, logicState.a, logicState.b, evalGate(logicState.gate, logicState.a, logicState.b));
+      }
+      if (savedState.bitwise && Number.isFinite(savedState.bitwise.regA)) {
+        bitState.regA = savedState.bitwise.regA & 0xFF;
+        if (Number.isFinite(savedState.bitwise.regB)) bitState.regB = savedState.bitwise.regB & 0xFF;
+        bitState.showMask = Boolean(savedState.bitwise.showMask);
+        bitState.explain = `Restored Register A = ${bitState.regA} (${toHex8(bitState.regA)}, signed ${toSigned8(bitState.regA)}).`;
+      }
+      if (savedState.hardware && Number.isFinite(savedState.hardware.resistance)) {
+        const h = savedState.hardware;
+        if (Number.isInteger(h.b1) && h.b1 >= 1 && h.b1 <= 9) hwState.b1 = h.b1;
+        if (Number.isInteger(h.b2) && h.b2 >= 0 && h.b2 <= 9) hwState.b2 = h.b2;
+        if (Number.isInteger(h.b3) && h.b3 >= 0 && h.b3 < MULT_COLORS.length) hwState.b3 = h.b3;
+        if (Number.isInteger(h.tolIdx) && h.tolIdx >= 0 && h.tolIdx < TOL_COLORS.length) hwState.tolIdx = h.tolIdx;
+        hwState.voltage = Math.max(0, Number(h.voltage) || 0);
+        hwState.resistance = Math.max(0.1, Number(h.resistance) || 0.1);
+        const I = hwState.voltage / hwState.resistance;
+        const P = hwState.voltage * I;
+        hwState.explain = `Restored ${hwState.voltage} V across ${formatOhms(hwState.resistance)}: I = ${formatCurrent(I)}, P = ${formatPower(P)}.`;
+      }
+    }
+
+    const hashLab = window.location.hash.replace('#', '');
+    const restoredLab = ['logic', 'bitwise', 'hardware'].includes(hashLab)
+      ? hashLab
+      : (savedState && ['logic', 'bitwise', 'hardware'].includes(savedState.activeLab) ? savedState.activeLab : 'logic');
+    activeLab = restoredLab;
     renderLogicLab();
     renderBitwiseLab();
     renderHardwareLab();
-    switchLab(['logic', 'bitwise', 'hardware'].includes(window.location.hash.replace('#', '')) ? window.location.hash.replace('#', '') : 'logic');
+    switchLab(restoredLab);
   }
 
   document.addEventListener('DOMContentLoaded', initLabs);

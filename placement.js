@@ -208,7 +208,7 @@
                     </label>
                     ${it.link
                       ? `<a class="study" href="${esc(it.link.url)}" target="_blank" rel="noopener noreferrer">${esc(it.link.source)} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>`
-                      : '<span class="study pending">Study link coming in the next update</span>'}
+                      : ''}
                   </li>`;
               }).join('')}
             </ul>

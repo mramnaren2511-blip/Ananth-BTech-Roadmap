@@ -1,0 +1,1030 @@
+/* Ananth B.Tech Hub — FINAL DUAL-REALM EDITION
+   1. DOOM MODE (Default): Deep Sovereign Emerald (#1E824C / #27A15E / #0F3D24), Obsidian (#050706 / #0A0F0C), Gunmetal (#8A99A8), Antique Gold (#C5A059)
+   2. ODIN MODE (Solar Gold & Storm Obsidian — ZERO BLUE): Pitch Obsidian (#060503 / #0E0B07), Blazing Solar Gold (#F59E0B / #FACC15), White-Hot Core (#FEF08A), Forged Bronze (#926B27 / #B45309), Smoked Ash (#A8A29E)
+   Zero changes to existing HTML, fonts, spacing, or Light/Dark modes. */
+
+/* ==========================================================================
+   1A. DOOM MODE THEME LAYER (CSS VARIABLES)
+   ========================================================================== */
+html.doomsday {
+  --bg: #050706;
+  --surface: #0A0F0C;
+  --sunk: #070B09;
+  --ink: #F1F5F9;
+  --soft: #CBD5E1;
+  --muted: #8A99A8;
+  --rule: #1B2620;
+  --rule-strong: #2B3B33;
+  --navy: #0A0F0C;
+  --blue: #27A15E;
+  --link: #27A15E;
+  --mark: #C5A059;
+  --mark-ink: #050706;
+  --ok: #27A15E;
+  --warn: #C5A059;
+  --bad: #D94848;
+  --on-navy: #F1F5F9;
+  --code: #050706;
+  --code-ink: #CBD5E1;
+  --t1: #27A15E;
+  --t2: #1E824C;
+  --t3: #8A99A8;
+  --t4: #3A9D6B;
+  --t5: #D94848;
+  --t6: #C5A059;
+  --text: var(--ink);
+  --text-soft: var(--soft);
+  --text-muted: var(--muted);
+  --border: var(--rule);
+  --border-strong: var(--rule-strong);
+  --accent: #27A15E;
+  --accent-hi: #1E824C;
+  --danger: #D94848;
+  --panel: var(--surface);
+  --realm-fill: #1E824C;
+  --realm-hi: #27A15E;
+  --realm-deep: #0F3D24;
+  --realm-gold: #C5A059;
+  --realm-steel: #8A99A8;
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   1B. ODIN MODE THEME LAYER (SOLAR GOLD & STORM OBSIDIAN — ZERO BLUE)
+   ========================================================================== */
+html.odin {
+  --bg: #060503;
+  --surface: #0E0B07;
+  --sunk: #0A0805;
+  --ink: #FFFBEB;
+  --soft: #D6D3D1;
+  --muted: #A8A29E;
+  --rule: #261F14;
+  --rule-strong: #3F3320;
+  --navy: #0E0B07;
+  --blue: #F59E0B;
+  --link: #FACC15;
+  --mark: #FEF08A;
+  --mark-ink: #060503;
+  --ok: #F59E0B;
+  --warn: #FACC15;
+  --bad: #DC2626;
+  --on-navy: #FFFBEB;
+  --code: #060503;
+  --code-ink: #E7E5E4;
+  --t1: #FACC15;
+  --t2: #F59E0B;
+  --t3: #A8A29E;
+  --t4: #B45309;
+  --t5: #DC2626;
+  --t6: #FEF08A;
+  --text: var(--ink);
+  --text-soft: var(--soft);
+  --text-muted: var(--muted);
+  --border: var(--rule);
+  --border-strong: var(--rule-strong);
+  --accent: #FACC15;
+  --accent-hi: #F59E0B;
+  --danger: #DC2626;
+  --panel: var(--surface);
+  --realm-fill: #B45309;
+  --realm-hi: #FACC15;
+  --realm-deep: #3B2406;
+  --realm-gold: #FEF08A;
+  --realm-steel: #A8A29E;
+  color-scheme: dark;
+}
+
+/* Live Dual-Realm Background Canvas (Zero Grid, Active in Doom & Odin Modes) */
+#doomsdayReactorCanvas {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+html.doomsday #doomsdayReactorCanvas,
+html.odin #doomsdayReactorCanvas {
+  display: block;
+}
+html.doomsday #ambientTechCanvas,
+html.odin #ambientTechCanvas {
+  display: none !important;
+}
+
+/* Ultra-lightweight tactical HUD scanline overlay (opacity 0.03) */
+html.doomsday body::after,
+html.odin body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: repeating-linear-gradient(
+    0deg,
+    #F1F5F9 0px,
+    #F1F5F9 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* ==========================================================================
+   2. SHARED DUAL-REALM SURFACE & INTERACTIVE POLISH
+   ========================================================================== */
+html.doomsday body,
+html.odin body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+html.doomsday h1, html.doomsday h2, html.doomsday h3, html.doomsday h4,
+html.odin h1, html.odin h2, html.odin h3, html.odin h4 {
+  color: var(--ink);
+}
+html.doomsday .topbar {
+  background: rgba(5, 7, 6, 0.92);
+  border-bottom: 1px solid #1B2620;
+}
+html.odin .topbar {
+  background: rgba(6, 5, 3, 0.93);
+  border-bottom: 1px solid #261F14;
+}
+html.doomsday .topbar .nav-link.active::after,
+html.odin .topbar .nav-link.active::after {
+  background: linear-gradient(90deg, var(--realm-hi), var(--realm-gold));
+}
+html.doomsday .icon-btn,
+html.odin .icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+html.doomsday .icon-btn:hover,
+html.odin .icon-btn:hover {
+  border-color: var(--realm-hi);
+  box-shadow: inset 0 0 0 1px rgba(168, 162, 158, 0.24);
+}
+html.doomsday .btn-primary,
+html.odin .btn-primary {
+  background: var(--realm-fill);
+  border-color: var(--realm-hi);
+  color: #FFFBEB;
+}
+html.doomsday .btn-primary:hover {
+  background: #27A15E;
+  border-color: #C5A059;
+  color: #F1F5F9;
+}
+html.odin .btn-primary:hover {
+  background: #F59E0B;
+  border-color: #FEF08A;
+  color: #060503;
+}
+html.doomsday .btn-outline,
+html.odin .btn-outline {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+html.doomsday .btn-outline:hover,
+html.odin .btn-outline:hover {
+  border-color: var(--realm-hi);
+  box-shadow: inset 0 0 0 1px rgba(168, 162, 158, 0.22);
+}
+html.doomsday .btn-outline.active,
+html.odin .btn-outline.active {
+  background: var(--realm-fill);
+  border-color: var(--realm-hi);
+  color: #FFFBEB;
+}
+html.doomsday .bp-card, html.doomsday .panel, html.doomsday .filters,
+html.odin .bp-card, html.odin .panel, html.odin .filters {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+/* Corner Brackets on Cards (Doom: Gunmetal -> Gold/Emerald, Odin: Bronze/Ash -> Solar Gold/White-Hot Core) */
+html.doomsday .bp-card, html.doomsday .proj-card, html.doomsday .trap-card,
+html.odin .bp-card, html.odin .proj-card, html.odin .trap-card {
+  background-image:
+    linear-gradient(to right, var(--realm-steel) 10px, transparent 10px),
+    linear-gradient(to bottom, var(--realm-steel) 10px, transparent 10px),
+    linear-gradient(to left, var(--realm-steel) 10px, transparent 10px),
+    linear-gradient(to bottom, var(--realm-steel) 10px, transparent 10px),
+    linear-gradient(to right, var(--realm-steel) 10px, transparent 10px),
+    linear-gradient(to top, var(--realm-steel) 10px, transparent 10px),
+    linear-gradient(to left, var(--realm-steel) 10px, transparent 10px),
+    linear-gradient(to top, var(--realm-steel) 10px, transparent 10px);
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+  background-size: 10px 1.5px, 1.5px 10px;
+  background-repeat: no-repeat;
+}
+html.doomsday .bp-card:hover, html.doomsday .proj-card:hover, html.doomsday .trap-card:hover,
+html.odin .bp-card:hover, html.odin .proj-card:hover, html.odin .trap-card:hover {
+  border-color: var(--realm-hi);
+  box-shadow: 0 14px 30px -18px var(--realm-deep), inset 0 0 0 1px rgba(250, 204, 21, 0.22);
+  background-image:
+    linear-gradient(to right, var(--realm-gold) 12px, transparent 12px),
+    linear-gradient(to bottom, var(--realm-gold) 12px, transparent 12px),
+    linear-gradient(to left, var(--realm-hi) 12px, transparent 12px),
+    linear-gradient(to bottom, var(--realm-hi) 12px, transparent 12px),
+    linear-gradient(to right, var(--realm-hi) 12px, transparent 12px),
+    linear-gradient(to top, var(--realm-hi) 12px, transparent 12px),
+    linear-gradient(to left, var(--realm-gold) 12px, transparent 12px),
+    linear-gradient(to top, var(--realm-gold) 12px, transparent 12px);
+  background-size: 12px 2px, 2px 12px;
+}
+
+/* Progress Rail */
+html.doomsday .rail,
+html.odin .rail {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--realm-hi);
+  color: var(--ink);
+  box-shadow: 0 28px 60px -36px var(--realm-deep);
+}
+html.doomsday .rail .rail-count small, html.doomsday .rail .rail-year p,
+html.odin .rail .rail-count small, html.odin .rail .rail-year p {
+  color: var(--muted);
+}
+html.doomsday .rail .rail-line,
+html.odin .rail .rail-line {
+  background: var(--rule);
+}
+html.doomsday .rail .rail-line i,
+html.odin .rail .rail-line i {
+  background: linear-gradient(90deg, var(--realm-fill), var(--realm-hi), var(--realm-gold));
+}
+html.doomsday .rail .btn-outline,
+html.odin .rail .btn-outline {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+html.doomsday .rail .btn-outline:hover,
+html.odin .rail .btn-outline:hover {
+  border-color: var(--realm-hi);
+  box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.24);
+}
+html.doomsday .rail .btn-primary,
+html.odin .rail .btn-primary {
+  background: var(--realm-fill);
+  border-color: var(--realm-hi);
+  color: #FFFBEB;
+}
+html.doomsday .rail .legend,
+html.odin .rail .legend {
+  border-top-color: var(--rule);
+  color: var(--muted);
+}
+html.doomsday .rail .stop.saved::before,
+html.odin .rail .stop.saved::before {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+html.doomsday .stop-tip,
+html.odin .stop-tip {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--realm-hi);
+}
+
+/* Doors, Footer, Inputs, Toast */
+html.doomsday .doors, html.odin .doors { border-top-color: var(--rule); }
+html.doomsday .door, html.odin .door { border-bottom-color: var(--rule); }
+html.doomsday .door::before, html.odin .door::before {
+  background: var(--surface);
+  border-left: 3px solid var(--realm-hi);
+  border-right: 1px solid rgba(250, 204, 21, 0.3);
+}
+html.doomsday .door:hover, html.doomsday .door:focus-visible,
+html.odin .door:hover, html.odin .door:focus-visible { color: var(--ink); }
+html.doomsday .door:hover h3, html.odin .door:hover h3 { color: var(--realm-hi); }
+html.doomsday .door:hover .go, html.odin .door:hover .go { border-color: var(--realm-gold); color: var(--realm-hi); }
+
+html.doomsday .site-footer, html.odin .site-footer {
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+html.doomsday .site-footer strong, html.odin .site-footer strong { color: var(--ink); }
+html.doomsday .site-footer .nav-link:hover { color: #27A15E; background: rgba(30, 130, 76, 0.14); }
+html.odin .site-footer .nav-link:hover { color: #FACC15; background: rgba(180, 83, 9, 0.18); }
+html.doomsday .course .track, html.odin .course .track { color: var(--ink); }
+html.doomsday .check-btn.active, html.odin .check-btn.active {
+  background: var(--realm-fill);
+  border-color: var(--realm-hi);
+  color: #FFFBEB;
+}
+html.doomsday .save-btn.active, html.odin .save-btn.active {
+  background: var(--realm-gold);
+  border-color: var(--realm-gold);
+  color: #060503;
+}
+html.doomsday .input, html.doomsday .select, html.doomsday .textarea,
+html.odin .input, html.odin .select, html.odin .textarea {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+html.doomsday .input:hover, html.doomsday .select:hover, html.doomsday .textarea:hover,
+html.doomsday .input:focus, html.doomsday .select:focus, html.doomsday .textarea:focus,
+html.odin .input:hover, html.odin .select:hover, html.odin .textarea:hover,
+html.odin .input:focus, html.odin .select:focus, html.odin .textarea:focus {
+  border-color: var(--realm-hi);
+}
+html.doomsday .toast, html.odin .toast {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--realm-hi);
+  border-left: 3px solid var(--realm-gold);
+  border-radius: 0;
+}
+
+/* Sub-pages Dual-Realm Overrides */
+html.doomsday .lab-tab.active, html.doomsday .track-tabs [aria-selected="true"], html.doomsday .gate-tab.active,
+html.odin .lab-tab.active, html.odin .track-tabs [aria-selected="true"], html.odin .gate-tab.active {
+  background: var(--surface);
+  border-color: var(--realm-hi);
+  color: var(--ink);
+}
+html.doomsday .lab-tab.active::after, html.odin .lab-tab.active::after {
+  background: linear-gradient(90deg, var(--realm-hi), var(--realm-gold));
+}
+html.doomsday .lab-tab.active .lab-tab-num, html.doomsday .track-tabs [aria-selected="true"] .tab-short, html.doomsday .gate-tab.active .gate-tab-name,
+html.odin .lab-tab.active .lab-tab-num, html.odin .track-tabs [aria-selected="true"] .tab-short, html.odin .gate-tab.active .gate-tab-name {
+  color: var(--muted);
+}
+html.doomsday .bench-scope, html.odin .bench-scope { background: var(--sunk); border: 1px solid var(--rule); }
+html.doomsday .scope-screen, html.doomsday .readout-card, html.doomsday .resistor-stage, html.doomsday .truth-table th,
+html.odin .scope-screen, html.odin .readout-card, html.odin .resistor-stage, html.odin .truth-table th {
+  background: var(--bg);
+  border-color: var(--rule);
+}
+html.doomsday .truth-table, html.doomsday .truth-table td,
+html.odin .truth-table, html.odin .truth-table td { border-color: var(--rule); }
+html.doomsday .bit-cell.is-one, html.odin .bit-cell.is-one {
+  background: var(--realm-fill);
+  border-color: var(--realm-hi);
+  color: #FFFBEB;
+}
+html.doomsday .bit-cell.is-one .bit-idx, html.doomsday .bit-cell.is-one .bit-weight,
+html.odin .bit-cell.is-one .bit-idx, html.odin .bit-cell.is-one .bit-weight { color: #E7E5E4; }
+html.doomsday .ohm-row input[type=range], html.odin .ohm-row input[type=range] { accent-color: var(--realm-hi); }
+
+/* ==========================================================================
+   2B. MOTION EFFECTS (SHEEN, SPOTLIGHT, REVEAL, OVERDRIVE)
+   ========================================================================== */
+html.doomsday .door, html.doomsday .bp-card, html.doomsday .proj-card, html.doomsday .trap-card,
+html.odin .door, html.odin .bp-card, html.odin .proj-card, html.odin .trap-card,
+.btn-doomsday {
+  position: relative;
+  overflow: hidden;
+}
+html.doomsday .door::after, html.doomsday .bp-card::after, html.doomsday .proj-card::after, html.doomsday .trap-card::after,
+html.odin .door::after, html.odin .bp-card::after, html.odin .proj-card::after, html.odin .trap-card::after,
+.btn-doomsday::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 44%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(138, 153, 168, 0.08) 32%,
+    rgba(39, 161, 94, 0.24) 48%,
+    rgba(197, 160, 89, 0.18) 58%,
+    rgba(138, 153, 168, 0.08) 70%,
+    transparent 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+html.odin .door::after, html.odin .bp-card::after, html.odin .proj-card::after, html.odin .trap-card::after,
+html.odin .btn-doomsday::after {
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(146, 107, 39, 0.1) 32%,
+    rgba(250, 204, 21, 0.26) 48%,
+    rgba(254, 240, 138, 0.24) 58%,
+    rgba(146, 107, 39, 0.1) 70%,
+    transparent 100%
+  );
+}
+html.doomsday .door:hover::after, html.doomsday .bp-card:hover::after, html.doomsday .proj-card:hover::after, html.doomsday .trap-card:hover::after,
+html.odin .door:hover::after, html.odin .bp-card:hover::after, html.odin .proj-card:hover::after, html.odin .trap-card:hover::after,
+.btn-doomsday:hover::after {
+  animation: doom-sheen-sweep 0.68s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes doom-sheen-sweep {
+  0% { transform: translate3d(-120%, 0, 0) skewX(-18deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate3d(420%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.doomsday .bp-card::before, html.doomsday .proj-card::before, html.doomsday .trap-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgba(39, 161, 94, 0.92), rgba(197, 160, 89, 0.36) 44%, transparent 72%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: var(--spot-on, 0);
+    transition: opacity 0.22s ease;
+  }
+  html.odin .bp-card::before, html.odin .proj-card::before, html.odin .trap-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), rgba(250, 204, 21, 0.92), rgba(254, 240, 138, 0.44) 44%, transparent 72%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: var(--spot-on, 0);
+    transition: opacity 0.22s ease;
+  }
+  html.doomsday .door {
+    background-image: radial-gradient(340px circle at var(--mx, -999px) var(--my, -999px), rgba(30, 130, 76, 0.16), transparent 65%);
+  }
+  html.odin .door {
+    background-image: radial-gradient(340px circle at var(--mx, -999px) var(--my, -999px), rgba(245, 158, 11, 0.15), transparent 65%);
+  }
+}
+
+.doom-rv {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, opacity;
+}
+.doom-rv.doom-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 5-Second Overdrive / Solar Storm Surge */
+html.doomsday-overdrive body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  border: 2px solid var(--realm-hi, #27A15E);
+  box-shadow: inset 0 0 54px rgba(30, 130, 76, 0.38), inset 0 0 14px rgba(197, 160, 89, 0.26);
+  animation: doom-overdrive-hud 0.7s ease-in-out infinite alternate;
+}
+html.odin.doomsday-overdrive body::before {
+  border-color: #FACC15;
+  box-shadow: inset 0 0 56px rgba(245, 158, 11, 0.34), inset 0 0 18px rgba(254, 240, 138, 0.28);
+}
+@keyframes doom-overdrive-hud {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+
+/* Navbar Realm Buttons (Doom + Odin + >_) */
+#doomsdayToggleBtn,
+#odinToggleBtn,
+#terminalToggleBtn {
+  border-radius: 0;
+}
+#terminalToggleBtn {
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  min-width: 40px;
+  justify-content: center;
+}
+#doomsdayToggleBtn.is-active {
+  background: #1E824C;
+  border-color: #27A15E;
+  color: #F1F5F9;
+  font-weight: 700;
+}
+#doomsdayToggleBtn.is-active:hover {
+  background: #27A15E;
+  border-color: #C5A059;
+}
+#odinToggleBtn.is-active {
+  background: #B45309;
+  border-color: #FACC15;
+  color: #FFFBEB;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(254, 240, 138, 0.45);
+}
+#odinToggleBtn.is-active:hover {
+  background: #F59E0B;
+  border-color: #FEF08A;
+  color: #060503;
+}
+
+/* ==========================================================================
+   3. TOP COUNTDOWN STRIP (~32px)
+   ========================================================================== */
+.doomsday-strip {
+  width: 100%;
+  min-height: 32px;
+  background: #050706;
+  border-bottom: 1px solid #1B2620;
+  color: #8A99A8;
+  font-size: 12px;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 45;
+}
+html.odin .doomsday-strip {
+  background: #060503;
+  border-bottom-color: #261F14;
+  color: #A8A29E;
+}
+html:not(.doomsday):not(.odin):not(.dark) .doomsday-strip {
+  background: #0d2148;
+  border-bottom-color: #1e3a6d;
+  color: #cbd5e1;
+}
+.doomsday-strip .container {
+  max-width: 1440px;
+  padding-inline: clamp(14px, 2vw, 36px);
+}
+.doomsday-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding-block: 6px;
+  flex-wrap: wrap;
+}
+.doomsday-strip-label {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #F1F5F9;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-wrap: balance;
+}
+.doomsday-strip-timer {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.doomsday-strip-dot {
+  width: 6px;
+  height: 6px;
+  background: #27A15E;
+  display: inline-block;
+  flex: none;
+  box-shadow: 0 0 8px #27A15E;
+  animation: doom-dot-pulse 1.6s ease-in-out infinite;
+}
+html.odin .doomsday-strip-dot {
+  background: #FACC15;
+  box-shadow: 0 0 9px #F59E0B;
+}
+@keyframes doom-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+.doomsday-strip-timer {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #27A15E;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+html.odin .doomsday-strip-timer {
+  color: #FACC15;
+}
+.doomsday-strip-timer span {
+  color: #C5A059;
+  font-weight: 600;
+  margin-right: 6px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+html.odin .doomsday-strip-timer span {
+  color: #FEF08A;
+}
+
+/* ==========================================================================
+   4. HERO 3RD CTA BUTTON (DOOM & ODIN ADAPTIVE)
+   ========================================================================== */
+.btn-doomsday {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 0;
+  font-weight: 680;
+  font-size: 15.5px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  background: rgba(15, 61, 36, 0.55);
+  color: #F1F5F9;
+  border: 1.5px solid #27A15E;
+  animation: doom-cta-pulse 2.8s ease-in-out infinite;
+  transition: background-color .18s, border-color .18s, color .18s, transform .1s, box-shadow .18s;
+}
+@keyframes doom-cta-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30, 130, 76, 0.16), inset 0 0 12px rgba(15, 61, 36, 0.25); }
+  50% { box-shadow: 0 0 18px 0 rgba(39, 161, 94, 0.32), inset 0 0 18px rgba(197, 160, 89, 0.14); }
+}
+.btn-doomsday:hover {
+  background: #1E824C;
+  color: #F1F5F9;
+  border-color: #C5A059;
+  box-shadow: inset 0 0 0 1px #C5A059, 0 0 22px rgba(30, 130, 76, 0.42);
+}
+html.odin .btn-doomsday {
+  background: rgba(146, 107, 39, 0.26);
+  color: #FFFBEB;
+  border-color: #F59E0B;
+  animation: odin-cta-pulse 2.8s ease-in-out infinite;
+}
+@keyframes odin-cta-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.18), inset 0 0 12px rgba(180, 83, 9, 0.24); }
+  50% { box-shadow: 0 0 20px 0 rgba(250, 204, 21, 0.32), inset 0 0 18px rgba(254, 240, 138, 0.18); }
+}
+html.odin .btn-doomsday:hover {
+  background: #B45309;
+  color: #FFFBEB;
+  border-color: #FEF08A;
+  box-shadow: inset 0 0 0 1px #FEF08A, 0 0 24px rgba(245, 158, 11, 0.42);
+}
+.btn-doomsday:active { transform: translateY(1px); }
+html:not(.doomsday):not(.odin):not(.dark) .btn-doomsday {
+  background: #0F3D24;
+  color: #F1F5F9;
+  border-color: #1E824C;
+  animation: none;
+}
+
+/* ==========================================================================
+   5. SHARP-EDGED MODALS (MODE-ADAPTIVE DOOM / ODIN — ZERO BLUE IN ODIN)
+   ========================================================================== */
+.doom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(3, 5, 4, 0.86);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+html.odin .doom-backdrop { background: rgba(6, 5, 3, 0.88); }
+.doom-modal {
+  width: min(690px, 100%);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: #0A0F0C;
+  color: #F1F5F9;
+  border: 1px solid #1B2620;
+  border-top: 2px solid #27A15E;
+  border-radius: 0;
+  box-shadow: 0 32px 84px -24px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(197, 160, 89, 0.16);
+  overflow: hidden;
+  animation: pop .22s var(--ease);
+}
+html.odin .doom-modal {
+  background: #0E0B07;
+  color: #FFFBEB;
+  border-color: #261F14;
+  border-top-color: #FACC15;
+  box-shadow: 0 32px 84px -24px rgba(0, 0, 0, 0.96), 0 0 0 1px rgba(250, 204, 21, 0.22);
+}
+.doom-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #050706;
+  border-bottom: 1px solid #1B2620;
+}
+html.odin .doom-modal-head { background: #060503; border-bottom-color: #261F14; }
+.doom-modal-title {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #27A15E;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+html.odin .doom-modal-title { color: #FACC15; }
+.doom-modal-close {
+  min-height: 34px;
+  padding: 0 12px;
+  background: #0A0F0C;
+  color: #F1F5F9;
+  border: 1px solid #1B2620;
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+html.odin .doom-modal-close { background: #0E0B07; border-color: #261F14; color: #FFFBEB; }
+.doom-modal-close:hover { border-color: #27A15E; color: #27A15E; }
+html.odin .doom-modal-close:hover { border-color: #FACC15; color: #FACC15; }
+.doom-modal-body {
+  padding: 22px 20px;
+  overflow-y: auto;
+  display: grid;
+  gap: 16px;
+}
+
+/* Rank Generator + 3D Tilt */
+.rank-progress { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; color: #8A99A8; }
+html.odin .rank-progress { color: #A8A29E; }
+.rank-bar-track { flex: 1; height: 4px; background: #1B2620; }
+html.odin .rank-bar-track { background: #261F14; }
+.rank-bar-fill { height: 100%; background: linear-gradient(90deg, #1E824C, #27A15E, #C5A059); width: 0%; transition: width .25s var(--ease); }
+html.odin .rank-bar-fill { background: linear-gradient(90deg, #B45309, #F59E0B, #FEF08A); }
+.rank-step-title { font-size: clamp(20px, 2.2vw, 25px); color: #F1F5F9; line-height: 1.24; }
+html.odin .rank-step-title { color: #FFFBEB; }
+.rank-step-sub { color: #8A99A8; font-size: 14.5px; margin-top: 6px; }
+html.odin .rank-step-sub { color: #A8A29E; }
+.rank-commentary {
+  padding: 11px 14px;
+  background: rgba(15, 61, 36, 0.45);
+  border: 1px solid #27A15E;
+  border-left: 3px solid #C5A059;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #F1F5F9;
+  letter-spacing: 0.02em;
+  animation: doom-flash-in 0.2s ease;
+}
+html.odin .rank-commentary { background: rgba(180, 83, 9, 0.24); border-color: #F59E0B; border-left-color: #FEF08A; color: #FFFBEB; }
+@keyframes doom-flash-in { from { opacity: 0; transform: translate3d(-6px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+.rank-decrypt-banner { width: 100%; padding: 12px 14px; background: #050706; border: 1px solid #1B2620; border-left: 3px solid #C5A059; display: flex; flex-direction: column; gap: 4px; }
+html.odin .rank-decrypt-banner { background: #060503; border-color: #261F14; border-left-color: #FEF08A; }
+.rank-decrypt-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: #C5A059; text-transform: uppercase; }
+html.odin .rank-decrypt-kicker { color: #FEF08A; }
+.rank-decrypt-title { font-family: var(--mono); font-size: clamp(18px, 2vw, 22px); font-weight: 800; letter-spacing: 0.04em; color: #27A15E; }
+html.odin .rank-decrypt-title { color: #FACC15; }
+.rank-input { width: 100%; min-height: 46px; padding: 10px 14px; background: #050706; border: 1px solid #1B2620; border-radius: 0; color: #F1F5F9; font-size: 16px; }
+html.odin .rank-input { background: #060503; border-color: #261F14; color: #FFFBEB; }
+.rank-input:focus { outline: none; border-color: #27A15E; }
+html.odin .rank-input:focus { border-color: #FACC15; }
+.rank-branch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.rank-branch-btn, .rank-opt-btn {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 12px 14px;
+  background: #050706; border: 1px solid #1B2620; border-radius: 0; color: #F1F5F9; cursor: pointer; font-size: 14.5px; line-height: 1.35;
+  transition: border-color .15s, background-color .15s;
+}
+html.odin .rank-branch-btn, html.odin .rank-opt-btn { background: #060503; border-color: #261F14; color: #FFFBEB; }
+.rank-branch-btn { justify-content: center; font-weight: 600; }
+.rank-branch-btn:hover, .rank-opt-btn:hover:not(:disabled) { border-color: #27A15E; background: rgba(15, 61, 36, 0.32); }
+html.odin .rank-branch-btn:hover, html.odin .rank-opt-btn:hover:not(:disabled) { border-color: #FACC15; background: rgba(180, 83, 9, 0.22); }
+.rank-branch-btn.selected, .rank-opt-btn.selected { border-color: #C5A059; background: rgba(30, 130, 76, 0.25); color: #F1F5F9; }
+html.odin .rank-branch-btn.selected, html.odin .rank-opt-btn.selected { border-color: #FEF08A; background: rgba(180, 83, 9, 0.35); color: #FFFBEB; }
+.rank-opt-key { font-family: var(--mono); font-size: 12px; color: #27A15E; border: 1px solid #1B2620; padding: 2px 6px; flex: none; }
+html.odin .rank-opt-key { color: #FACC15; border-color: #261F14; }
+.rank-opts { display: grid; gap: 8px; }
+.rank-error { color: #E06C6C; font-size: 13.5px; font-family: var(--mono); }
+.rank-result-wrap { display: grid; gap: 14px; justify-items: center; }
+.rank-tilt-stage { perspective: 1000px; width: min(305px, 100%); position: relative; touch-action: none; }
+.rank-tilt-card { position: relative; transform-style: preserve-3d; transition: transform 0.14s ease-out; will-change: transform; }
+.rank-tilt-glare {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), rgba(197, 160, 89, 0.22), rgba(39, 161, 94, 0.1) 42%, transparent 75%);
+  opacity: var(--go, 0); transition: opacity 0.2s ease;
+}
+html.odin .rank-tilt-glare {
+  background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), rgba(254, 240, 138, 0.24), rgba(245, 158, 11, 0.14) 42%, transparent 75%);
+}
+.rank-canvas-preview { width: 100%; height: auto; aspect-ratio: 9 / 16; border: 1px solid #1B2620; display: block; background: #050706; box-shadow: 0 22px 48px -18px rgba(15, 61, 36, 0.55); }
+html.odin .rank-canvas-preview { border-color: #261F14; background: #060503; box-shadow: 0 22px 48px -18px rgba(180, 83, 9, 0.45); }
+.rank-actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; justify-content: center; }
+.doom-btn-primary, .doom-btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border-radius: 0; font-weight: 650; font-size: 14.5px; text-decoration: none; cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.doom-btn-primary { background: #1E824C; color: #F1F5F9; border: 1px solid #27A15E; }
+.doom-btn-primary:hover { background: #27A15E; border-color: #C5A059; color: #F1F5F9; }
+html.odin .doom-btn-primary { background: #B45309; border-color: #FACC15; color: #FFFBEB; }
+html.odin .doom-btn-primary:hover { background: #F59E0B; border-color: #FEF08A; color: #060503; }
+.doom-btn-outline { background: #050706; color: #F1F5F9; border: 1px solid #1B2620; }
+.doom-btn-outline:hover { border-color: #27A15E; color: #27A15E; }
+html.odin .doom-btn-outline { background: #060503; border-color: #261F14; color: #FFFBEB; }
+html.odin .doom-btn-outline:hover { border-color: #FACC15; color: #FACC15; }
+
+/* Terminal Modal */
+.term-modal { width: min(670px, 100%); }
+.term-screen-wrap { position: relative; }
+.term-output {
+  background: #050706; border: 1px solid #1B2620; padding: 14px; height: 300px; overflow-y: auto;
+  font-family: var(--mono); font-size: 13.5px; line-height: 1.55; color: #CBD5E1; display: flex; flex-direction: column; gap: 8px;
+}
+html.odin .term-output { background: #060503; border-color: #261F14; color: #D6D3D1; }
+.term-matrix-canvas { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); z-index: 4; pointer-events: none; display: block; }
+.term-line-cmd { color: #27A15E; }
+html.odin .term-line-cmd { color: #FACC15; }
+.term-line-sys { color: #8A99A8; }
+html.odin .term-line-sys { color: #A8A29E; }
+.term-line-out { color: #F1F5F9; white-space: pre-wrap; }
+html.odin .term-line-out { color: #FFFBEB; }
+.term-line-accent { color: #27A15E; white-space: pre-wrap; }
+html.odin .term-line-accent { color: #F59E0B; }
+.term-line-gold { color: #C5A059; font-weight: 700; white-space: pre-wrap; }
+html.odin .term-line-gold { color: #FEF08A; }
+.term-line-err { color: #E06C6C; white-space: pre-wrap; }
+.term-input-row { display: flex; align-items: center; gap: 8px; background: #050706; border: 1px solid #1B2620; padding: 6px 10px; }
+html.odin .term-input-row { background: #060503; border-color: #261F14; }
+.term-input-row:focus-within { border-color: #27A15E; }
+html.odin .term-input-row:focus-within { border-color: #FACC15; }
+.term-prompt { font-family: var(--mono); font-size: 13px; color: #27A15E; white-space: nowrap; }
+html.odin .term-prompt { color: #FACC15; }
+.term-input { flex: 1; min-width: 0; min-height: 34px; background: transparent; border: 0; color: #F1F5F9; font-family: var(--mono); font-size: 13.5px; outline: none; }
+.term-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.term-chip { font-family: var(--mono); font-size: 12px; padding: 6px 10px; background: #050706; border: 1px solid #1B2620; border-radius: 0; color: #CBD5E1; cursor: pointer; transition: border-color .15s, color .15s, background-color .15s; }
+html.odin .term-chip { background: #060503; border-color: #261F14; color: #D6D3D1; }
+.term-chip:hover { border-color: #27A15E; color: #F1F5F9; background: rgba(15, 61, 36, 0.35); }
+html.odin .term-chip:hover { border-color: #FACC15; color: #FFFBEB; background: rgba(180, 83, 9, 0.28); }
+
+/* ==========================================================================
+   6. PROJECTS & DEBUG ARENA (DUAL-REALM COMPATIBLE)
+   ========================================================================== */
+.proj-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.proj-tab { min-height: 44px; padding: 0 22px; background: var(--surface); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 0; cursor: pointer; font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; transition: border-color .15s, background-color .15s, color .15s; }
+.proj-tab:hover { border-color: var(--accent); }
+.proj-tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+html.dark .proj-tab.active, html.doomsday .proj-tab.active, html.odin .proj-tab.active { background: var(--realm-fill, #1E824C); border-color: var(--realm-hi, #27A15E); color: #FFFBEB; }
+.proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.proj-card { background-color: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; transition: border-color .18s; }
+.proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.proj-head h3 { font-size: 21px; line-height: 1.2; }
+.proj-badge { flex: none; font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 9px; border-radius: 0; border: 1px solid var(--rule-strong); background: var(--sunk); color: var(--ink); }
+.proj-badge.major { border-color: var(--realm-gold, #C5A059); background: rgba(197, 160, 89, 0.14); color: var(--realm-gold, #C5A059); }
+.proj-block { padding-top: 12px; border-top: 1px solid var(--rule); }
+.proj-block-label { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--link); margin-bottom: 6px; }
+.proj-block p { font-size: 15px; color: var(--soft); line-height: 1.5; }
+.proj-concepts { display: flex; flex-wrap: wrap; gap: 6px; }
+.proj-concept-tag { font-family: var(--mono); font-size: 12px; padding: 3px 8px; background: var(--sunk); border: 1px solid var(--rule); border-radius: 0; color: var(--soft); }
+.proj-arch { font-family: var(--mono); font-size: 13px; padding: 10px 12px; background: var(--sunk); border-left: 3px solid var(--accent); color: var(--ink); line-height: 1.45; overflow-x: auto; }
+.proj-steps { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; color: var(--soft); }
+
+.debug-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: 0; margin-bottom: 24px; }
+.debug-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-family: var(--mono); font-size: 14px; }
+.debug-stats strong { color: var(--link); }
+.debug-streak-badge { display: inline-flex; align-items: center; padding: 4px 10px; font-family: var(--mono); font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; background: rgba(30, 130, 76, 0.22); border: 1px solid var(--realm-hi, #27A15E); color: #FFFBEB; border-radius: 0; }
+html.odin .debug-streak-badge { background: rgba(180, 83, 9, 0.28); }
+.debug-streak-badge.is-gold { background: rgba(197, 160, 89, 0.18); border-color: var(--realm-gold, #C5A059); color: var(--realm-gold, #C5A059); }
+.arena-clearance { margin-bottom: 24px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--realm-hi, #27A15E); border-left: 4px solid var(--realm-gold, #C5A059); border-radius: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.arena-clearance.tier-gold { border-color: var(--realm-gold, #C5A059); }
+.arena-clearance.tier-red { border-color: #D94848; border-left-color: #D94848; }
+.arena-kicker { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--realm-gold, #C5A059); text-transform: uppercase; margin-bottom: 4px; }
+.arena-title { font-size: clamp(22px, 2.4vw, 30px); color: var(--ink); line-height: 1.15; }
+.arena-meta { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+.debug-list { display: grid; gap: 20px; }
+.trap-card { background-color: var(--surface); border: 1px solid var(--rule); border-radius: 0; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.trap-card.trap-pulse-ok { animation: trap-ok-pulse 0.5s ease; }
+.trap-card.trap-shake-err { animation: trap-err-shake 0.22s ease; }
+@keyframes trap-ok-pulse { 0% { box-shadow: 0 0 0 0 rgba(39, 161, 94, 0.55); border-color: var(--realm-hi, #27A15E); } 100% { box-shadow: 0 0 28px 2px transparent; } }
+@keyframes trap-err-shake { 0%, 100% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(-6px, 0, 0); border-color: #D94848; } 75% { transform: translate3d(6px, 0, 0); border-color: #D94848; } }
+.trap-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.trap-cat { font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--link); }
+.trap-num { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.trap-q { font-size: 19px; line-height: 1.3; }
+.trap-code { margin: 0; padding: 14px 16px; background: var(--code); color: var(--code-ink); border: 1px solid var(--rule); border-radius: 0; font-family: var(--mono); font-size: 13.5px; line-height: 1.5; overflow-x: auto; }
+.trap-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.trap-opt { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; padding: 13px 15px; background: var(--sunk); border: 1.5px solid var(--rule-strong); border-radius: 0; color: var(--ink); cursor: pointer; font-size: 14.5px; line-height: 1.4; transition: border-color .15s, background-color .15s; }
+.trap-opt:hover:not(:disabled) { border-color: var(--accent); }
+.trap-opt:disabled { cursor: default; }
+.trap-opt-letter { font-family: var(--mono); font-weight: 700; font-size: 12.5px; color: var(--muted); flex: none; margin-top: 1px; }
+.trap-opt.is-correct { border-color: var(--realm-hi, #27A15E) !important; background: rgba(30, 130, 76, 0.2) !important; }
+html.odin .trap-opt.is-correct { background: rgba(180, 83, 9, 0.26) !important; }
+.trap-opt.is-correct .trap-opt-letter { color: var(--realm-hi, #27A15E); }
+.trap-opt.is-wrong { border-color: #D94848 !important; background: rgba(217, 72, 72, 0.14) !important; }
+.trap-opt.is-wrong .trap-opt-letter { color: #E06C6C; }
+.trap-explain { padding: 14px 16px; background: var(--sunk); border-left: 3px solid var(--realm-hi, #27A15E); border-radius: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); display: grid; gap: 6px; }
+.trap-explain.was-wrong { border-left-color: #D94848; }
+.trap-verdict-line { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--realm-hi, #27A15E); }
+.trap-explain.was-wrong .trap-verdict-line { color: #E06C6C; }
+
+/* ==========================================================================
+   7. MOBILE-FIRST NAVBAR & RESPONSIVE GUARDRAILS
+   ========================================================================== */
+@media (max-width: 900px) { .proj-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .trap-opts { grid-template-columns: 1fr; }
+  .doomsday-strip-inner { justify-content: center; text-align: center; gap: 4px 12px; }
+  .term-output { height: 240px; }
+}
+@media (max-width: 560px) {
+  .topbar-inner { gap: 6px; }
+  .brand-link { min-width: 0; overflow: hidden; gap: 6px; flex-shrink: 1; }
+  .brand-name { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
+  .nav-actions { gap: 4px; flex-shrink: 0; }
+  .nav-actions .icon-btn { min-height: 40px; }
+  #quickJumpBtn, #themeToggleBtn { width: 34px; min-width: 34px; padding: 0; justify-content: center; }
+  #terminalToggleBtn { width: 32px; min-width: 32px; padding: 0; justify-content: center; font-size: 11px; }
+  #doomsdayToggleBtn, #odinToggleBtn { padding: 0 6px; font-size: 11px; letter-spacing: -0.01em; }
+  #menuBtn { width: 36px; min-width: 36px; padding: 0; justify-content: center; font-size: 0; }
+  #menuBtn::before { content: "\2630"; font-size: 18px; line-height: 1; }
+  #menuBtn[aria-expanded="true"]::before { content: "\2715"; font-size: 16px; }
+  .doomsday-strip { font-size: 11px; }
+}
+@media (max-width: 390px) {
+  .brand-name { font-size: 12.5px; }
+  #doomsdayToggleBtn, #odinToggleBtn { padding: 0 5px; font-size: 10.5px; }
+  #terminalToggleBtn { width: 28px; min-width: 28px; font-size: 10.5px; }
+  #quickJumpBtn, #themeToggleBtn { width: 30px; min-width: 30px; }
+  #menuBtn { width: 32px; min-width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #doomsdayReactorCanvas { display: none !important; }
+  .doomsday-strip-dot, .btn-doomsday,
+  html.doomsday .door::after, html.doomsday .bp-card::after, html.doomsday .proj-card::after, html.doomsday .trap-card::after,
+  html.odin .door::after, html.odin .bp-card::after, html.odin .proj-card::after, html.odin .trap-card::after,
+  .btn-doomsday::after, html.doomsday-overdrive body::before,
+  .trap-card.trap-pulse-ok, .trap-card.trap-shake-err { animation: none !important; transition: none !important; }
+  .doom-rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+@media print {
+  .doomsday-strip, #doomsdayReactorCanvas, .doom-backdrop,
+  html.doomsday body::after, html.odin body::after, html.doomsday-overdrive body::before { display: none !important; }
+}
+
+/* Secret 1% Clearance Badge, Gold Blackcard Chip & Secret Black-Card Modal */
+.term-elite-badge {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  background: rgba(197, 160, 89, 0.16);
+  border: 1px solid #C5A059;
+  color: #C5A059;
+  letter-spacing: 0.06em;
+}
+html.odin .term-elite-badge {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: #FEF08A;
+  color: #FEF08A;
+}
+.term-chip-gold {
+  border-color: #C5A059 !important;
+  color: #C5A059 !important;
+  background: rgba(197, 160, 89, 0.12) !important;
+  font-weight: 700;
+}
+html.odin .term-chip-gold {
+  border-color: #FEF08A !important;
+  color: #FEF08A !important;
+  background: rgba(250, 204, 21, 0.14) !important;
+}
+.bc-modal {
+  width: min(520px, 100%);
+  border-top: 2px solid #C5A059 !important;
+  background: #030403 !important;
+}
+html.odin .bc-modal {
+  border-top-color: #FACC15 !important;
+}
+.bc-name-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+}
+.bc-name-row .rank-input {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
