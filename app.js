@@ -209,9 +209,10 @@
 
   // Quick-Jump Index
   const QUICK_ITEMS = [
-    { title: "Digital logic and truth table", cat: "Basic Labs", href: "./labs.html#logic", keys: "and or xor nand nor xnor not gate truth table led" },
-    { title: "8-bit memory register and bitwise operations", cat: "Basic Labs", href: "./labs.html#bitwise", keys: "8-bit binary hex twos complement shift mask register" },
-    { title: "Resistor colour code and Ohm's law", cat: "Basic Labs", href: "./labs.html#hardware", keys: "resistor color colour code ohm voltage current power wattage" },
+    { title: "V.E.D.A. Lab (all 10 engineering benches)", cat: "V.E.D.A.", href: "https://mramnaren2511-blip.github.io/Ananth-VEDA-Lab/", keys: "veda labs kmap bode circuit struct beam rocket sandbox ece eee cse me aero" },
+    { title: "Digital logic and truth table", cat: "V.E.D.A.", href: "https://mramnaren2511-blip.github.io/Ananth-VEDA-Lab/workbench.html?bench=logic-gates", keys: "and or xor nand nor xnor not gate truth table led veda" },
+    { title: "8-bit memory register and bitwise operations", cat: "V.E.D.A.", href: "https://mramnaren2511-blip.github.io/Ananth-VEDA-Lab/workbench.html?bench=bitwise-register", keys: "8-bit binary hex twos complement shift mask register veda" },
+    { title: "Resistor colour code and Ohm's law", cat: "V.E.D.A.", href: "https://mramnaren2511-blip.github.io/Ananth-VEDA-Lab/workbench.html?bench=resistor-ohm", keys: "resistor color colour code ohm voltage current power wattage veda" },
     { title: "Core B.Tech and ECE courses", cat: "Roadmap", href: "./index.html#track-core", keys: "nptel mit linear algebra circuits freecodecamp" },
     { title: "Mechanical and design courses", cat: "Roadmap", href: "./index.html#track-mech", keys: "mechanics dynamics fluid cad manufacturing" },
     { title: "Computation and systems courses", cat: "Roadmap", href: "./index.html#track-systems", keys: "cs50x linux git c++17 learncpp nand2tetris" },
