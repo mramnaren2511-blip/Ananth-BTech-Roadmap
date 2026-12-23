@@ -39,66 +39,32 @@
     }
   };
 
-  // Dual-Realm Default (Doomsday + Odin + Dark + Light)
-  let lastStandardTheme = 'light';
-  const VALID_THEMES = ['doomsday', 'odin', 'dark', 'light'];
-
-  function ensureOdinButton() {
-    if (document.getElementById('odinToggleBtn')) return;
-    const doomBtn = document.getElementById('doomsdayToggleBtn');
-    if (!doomBtn || !doomBtn.parentNode) return;
-    const odinBtn = document.createElement('button');
-    odinBtn.id = 'odinToggleBtn';
-    odinBtn.type = 'button';
-    odinBtn.className = 'icon-btn';
-    odinBtn.textContent = 'Odin';
-    odinBtn.setAttribute('aria-pressed', 'false');
-    doomBtn.parentNode.insertBefore(odinBtn, doomBtn.nextSibling);
-  }
+  // Standard Light & Dark Theme
+  const VALID_THEMES = ['light', 'dark'];
 
   function applyTheme(mode) {
-    ensureOdinButton();
-    document.documentElement.classList.remove('dark', 'doomsday', 'odin');
-    if (mode === 'doomsday') {
-      document.documentElement.classList.add('doomsday');
-    } else if (mode === 'odin') {
-      document.documentElement.classList.add('odin');
-    } else if (mode === 'dark') {
-      document.documentElement.classList.add('dark');
-      lastStandardTheme = 'dark';
-    } else {
-      lastStandardTheme = 'light';
-    }
+    Array.from(document.documentElement.classList).forEach((cls) => {
+      if (cls !== 'dark') document.documentElement.classList.remove(cls);
+    });
+    const isDark = mode === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
     const btn = document.getElementById('themeToggleBtn');
     if (btn) {
-      const isDark = mode === 'dark';
       btn.textContent = isDark ? 'Light' : 'Dark';
       btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
     }
-    const doomBtn = document.getElementById('doomsdayToggleBtn');
-    if (doomBtn) {
-      doomBtn.textContent = 'Doom';
-      const isDoom = mode === 'doomsday';
-      doomBtn.classList.toggle('is-active', isDoom);
-      doomBtn.setAttribute('aria-pressed', String(isDoom));
-      doomBtn.setAttribute('aria-label', isDoom ? 'Exit Doom mode' : 'Switch to Doom mode');
-    }
-    const odinBtn = document.getElementById('odinToggleBtn');
-    if (odinBtn) {
-      const isOdin = mode === 'odin';
-      odinBtn.classList.toggle('is-active', isOdin);
-      odinBtn.setAttribute('aria-pressed', String(isOdin));
-      odinBtn.setAttribute('aria-label', isOdin ? 'Exit Odin mode' : 'Switch to Odin mode');
-    }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', mode === 'odin' ? '#060503' : (mode === 'doomsday' ? '#050706' : (mode === 'dark' ? '#08122a' : '#f3f6f9')));
+      meta.setAttribute('content', isDark ? '#08122a' : '#f3f6f9');
     }
     window.dispatchEvent(new CustomEvent('ananth:themechange', { detail: { mode } }));
   }
 
-  let currentTheme = window.AnanthApp.getStore(THEME_KEY, 'doomsday');
-  if (!VALID_THEMES.includes(currentTheme)) currentTheme = 'doomsday';
+  const storedTheme = window.AnanthApp.getStore(THEME_KEY, 'light');
+  let currentTheme = VALID_THEMES.includes(storedTheme) ? storedTheme : 'light';
+  if (storedTheme !== currentTheme) {
+    window.AnanthApp.setStore(THEME_KEY, currentTheme);
+  }
   applyTheme(currentTheme);
 
   window.AnanthApp.getTheme = () => currentTheme;
@@ -110,17 +76,12 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    ensureOdinButton();
     applyTheme(currentTheme);
   });
 
   document.addEventListener('click', (e) => {
     if (e.target.closest('#themeToggleBtn')) {
       window.AnanthApp.setTheme(currentTheme === 'dark' ? 'light' : 'dark');
-    } else if (e.target.closest('#doomsdayToggleBtn')) {
-      window.AnanthApp.setTheme(currentTheme === 'doomsday' ? lastStandardTheme : 'doomsday');
-    } else if (e.target.closest('#odinToggleBtn')) {
-      window.AnanthApp.setTheme(currentTheme === 'odin' ? 'doomsday' : 'odin');
     }
   });
 
@@ -171,11 +132,6 @@
     }
 
     function tick() {
-      if (document.documentElement.classList.contains('doomsday') || document.documentElement.classList.contains('odin')) {
-        ctx.clearRect(0, 0, W, H);
-        window.requestAnimationFrame(tick);
-        return;
-      }
       ctx.clearRect(0, 0, W, H);
       const isDark = document.documentElement.classList.contains('dark');
       const strokeRGB = isDark ? '96, 165, 250' : '20, 99, 214';
@@ -273,8 +229,7 @@
     { title: "GATE previous year papers", cat: "GATE Prep", href: "./gate.html#papers", keys: "pyq previous year question papers answer key pdf" },
     { title: "GATE formulas and short notes (PDF)", cat: "GATE Prep", href: "./gate.html#notes", keys: "formulas notes revision pdf download" },
     { title: "Project Blueprints (ECE, CSE, EEE, MECH)", cat: "Projects", href: "./projects.html", keys: "project blueprints minor major ece cse eee mech fpga risc-v lsm-tree foc" },
-    { title: "Debug the Trap Arena (C/C++, Bitwise & ECE)", cat: "Debug Arena", href: "./debug.html", keys: "debug trap pointers bitwise memory padding endianness op-amp hold time cmos" },
-    { title: "Experience / Playground Hub (Doom & Odin Games)", cat: "Playground", href: "./index.html#playground-hub", keys: "playground reflex chaos persona breach squad bifrost valhalla rune odinforce verdict story card" }
+    { title: "Debug the Trap Arena (C/C++, Bitwise & ECE)", cat: "Debug Arena", href: "./debug.html", keys: "debug trap pointers bitwise memory padding endianness op-amp hold time cmos" }
   ];
 
   function ensureQuickJumpModal() {

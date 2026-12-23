@@ -1,5 +1,5 @@
 /* Ananth B.Tech Hub — Debug the Trap BOSS ARENA (12 Placement & GATE Traps)
-   Combo Streak & Multiplier, Sovereign Verdict Feedback, Screen-Shake, and Final Arena Clearance Banner. */
+   Combo Streak & Multiplier, Verdict Feedback, Screen-Shake, and Final Arena Clearance Banner. */
 (function () {
   const QUESTIONS = [
     {
@@ -68,7 +68,7 @@ int main() {
 }`,
       opts: ['Always prints 42 safely', 'Prints 0', 'Undefined behavior (dangling pointer)', 'Compile-time error'],
       ans: 2,
-      praise: 'Sovereign discipline. Never trust a reclaimed stack frame.',
+      praise: 'Clean discipline. Never trust a reclaimed stack frame.',
       roast: 'Eliminated. Returning a local stack address is an instant technical-round rejection.',
       explain: 'Local variable x lives in makeVal()\'s stack frame, which is reclaimed the instant the function returns. Students get tricked because it sometimes prints 42 on a quick test before the next function call silently overwrites that stack slot.'
     },
@@ -236,7 +236,7 @@ What is Vout across R as t → ∞?`,
     let lastAnsweredId = null;
 
     function getArenaRank(correct) {
-      if (correct >= 10) return { title: 'Bare-Metal Sovereign', tierCls: 'tier-gold', kicker: 'S-TIER ARENA CLEARANCE' };
+      if (correct >= 10) return { title: 'Bare-Metal Architect', tierCls: 'tier-gold', kicker: 'S-TIER ARENA CLEARANCE' };
       if (correct >= 7) return { title: 'Systems Tactician', tierCls: '', kicker: 'A-TIER ARENA CLEARANCE' };
       return { title: 'Segmentation Fault Victim', tierCls: 'tier-red', kicker: 'CRITICAL FAILURE // RETRAIN' };
     }
@@ -277,13 +277,12 @@ What is Vout across R as t → ∞?`,
             <h2 class="arena-title">${rank.title}</h2>
             <p class="arena-meta">${correct}/${QUESTIONS.length} TRAPS DODGED · ${pct}% ACCURACY · MAX STREAK: ${maxStreak}x · SCORE: ${totalScore}</p>
           </div>
-          <button id="copyArenaScoreBtn" type="button" class="doom-btn-primary">Copy Score for WhatsApp / IG</button>
+          <button id="copyArenaScoreBtn" type="button" class="btn-primary btn-sm">Copy Score for WhatsApp / IG</button>
         `;
         const copyBtn = document.getElementById('copyArenaScoreBtn');
         if (copyBtn) {
           copyBtn.addEventListener('click', () => {
-            const shareText = `Ananth B.Tech Hub — Debug the Trap Arena (Doomsday Edition)\nRank: ${rank.title}\nScore: ${totalScore} (${correct}/${QUESTIONS.length} traps dodged · Max Streak: ${maxStreak}x)\nCan you beat my score?`;
-            if (window.AnanthSFX) window.AnanthSFX.ok();
+            const shareText = `Ananth B.Tech Hub — Debug the Trap Arena\nRank: ${rank.title}\nScore: ${totalScore} (${correct}/${QUESTIONS.length} traps dodged · Max Streak: ${maxStreak}x)\nCan you beat my score?`;
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(shareText).then(() => {
                 if (window.AnanthApp && window.AnanthApp.toast) window.AnanthApp.toast('Arena score copied for WhatsApp / IG!');
@@ -351,7 +350,6 @@ What is Vout across R as t → ∞?`,
     tabsEl.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-debug-cat]');
       if (!btn) return;
-      if (window.AnanthSFX) window.AnanthSFX.click();
       activeCat = btn.getAttribute('data-debug-cat');
       tabsEl.querySelectorAll('[data-debug-cat]').forEach((b) => {
         const on = b === btn;
@@ -377,10 +375,8 @@ What is Vout across R as t → ∞?`,
         if (streak > maxStreak) maxStreak = streak;
         const pts = streak >= 5 ? 20 : (streak >= 3 ? 15 : 10);
         totalScore += pts;
-        if (window.AnanthSFX) window.AnanthSFX.ok();
       } else {
         streak = 0;
-        if (window.AnanthSFX) window.AnanthSFX.err();
       }
 
       render();
@@ -392,7 +388,6 @@ What is Vout across R as t → ∞?`,
       maxStreak = 0;
       totalScore = 0;
       lastAnsweredId = null;
-      if (window.AnanthSFX) window.AnanthSFX.click();
       render();
       if (window.AnanthApp && window.AnanthApp.toast) window.AnanthApp.toast('Boss Arena reset');
     });
