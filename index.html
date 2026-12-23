@@ -12,6 +12,12 @@
   <title>Ananth B.Tech Hub: free courses, labs, interview and GATE prep</title>
   <meta name="description" content="A free B.Tech roadmap: 24 verified university courses by branch and year, three Basic Labs, Interview Prep and GATE Prep. Progress is saved on your device.">
   <meta name="theme-color" content="#f3f6f9">
+  <link rel="canonical" href="https://mramnaren2511-blip.github.io/Ananth-BTech-Roadmap/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ananth B.Tech Hub">
+  <meta property="og:title" content="Ananth B.Tech Hub: free courses, labs, interview and GATE prep">
+  <meta property="og:description" content="A free B.Tech roadmap: 24 verified university courses by branch and year, three Basic Labs, Interview Prep and GATE Prep. Progress is saved on your device.">
+  <meta property="og:url" content="https://mramnaren2511-blip.github.io/Ananth-BTech-Roadmap/">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
@@ -64,6 +70,9 @@
               </div>
               <div class="rail-actions">
                 <button id="downloadCardBtn" type="button" class="btn-outline btn-sm">Download progress card</button>
+                <button id="exportProgressBtn" type="button" class="btn-outline btn-sm">Export backup (.json)</button>
+                <button id="importProgressBtn" type="button" class="btn-outline btn-sm">Import backup</button>
+                <input id="importProgressInput" type="file" accept=".json,application/json" class="sr-only" aria-label="Import progress backup JSON">
                 <button id="resetProgressBtn" type="button" class="btn-outline btn-sm">Reset progress</button>
               </div>
             </div>
@@ -75,6 +84,7 @@
                 <button id="confirmResetNo" type="button" class="btn-outline btn-sm">Keep it</button>
               </div>
             </div>
+            <div id="backupStatusBar" class="confirm hidden" role="status" aria-live="polite"></div>
             <div class="rail-years" id="railYears"></div>
             <div class="legend" id="railLegend"></div>
           </div>
@@ -236,5 +246,7 @@
   <script src="./app.js"></script>
   <script src="./roadmap.js"></script>
   <script src="./home.js"></script>
+  <script src="./progress-backup.js"></script>
+  <script src="./analytics.js" defer></script>
 </body>
 </html>

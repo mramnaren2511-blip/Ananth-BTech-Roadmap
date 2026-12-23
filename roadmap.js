@@ -398,6 +398,13 @@
       }
     };
 
+    window.AnanthRoadmap.syncFromStorage = function () {
+      const fresh = window.AnanthApp.getStore(STORE_KEY, {});
+      state.completedIds = Array.isArray(fresh.completedIds) ? fresh.completedIds : [];
+      state.savedIds = Array.isArray(fresh.savedIds) ? fresh.savedIds : [];
+      renderAll();
+    };
+
     renderAll();
     if (window.location.hash) window.AnanthRoadmapHash(window.location.hash);
   }

@@ -222,12 +222,12 @@
     { title: "Software and systems (SDE) interview track", cat: "Interview Prep", href: "./placement.html#software", keys: "dsa online assessment c++ os networks dbms lld behavioural star sde" },
     { title: "Core ECE, embedded and VLSI interview track", cat: "Interview Prep", href: "./placement.html#ece", keys: "digital electronics embedded c microcontroller verilog cmos vlsi analog signals" },
     { title: "10-minute quick revision", cat: "Interview Prep", href: "./placement.html#revision", keys: "cheat sheet big-o pointers oop flip-flops revision" },
-    { title: "GATE ECE syllabus", cat: "GATE Prep", href: "./gate.html#ece", keys: "electronics communication ec gate syllabus" },
-    { title: "GATE CSE syllabus", cat: "GATE Prep", href: "./gate.html#cse", keys: "computer science cs gate syllabus" },
-    { title: "GATE Mechanical syllabus", cat: "GATE Prep", href: "./gate.html#me", keys: "mechanical me gate syllabus" },
-    { title: "GATE Electrical syllabus", cat: "GATE Prep", href: "./gate.html#ee", keys: "electrical ee gate syllabus" },
-    { title: "GATE previous year papers", cat: "GATE Prep", href: "./gate.html#papers", keys: "pyq previous year question papers answer key pdf" },
-    { title: "GATE formulas and short notes (PDF)", cat: "GATE Prep", href: "./gate.html#notes", keys: "formulas notes revision pdf download" },
+    { title: "GATE 2027 ECE syllabus", cat: "GATE Prep", href: "./gate.html#ece", keys: "electronics communication ec gate 2027 iitm syllabus" },
+    { title: "GATE 2027 CSE syllabus", cat: "GATE Prep", href: "./gate.html#cse", keys: "computer science cs gate 2027 iitm syllabus" },
+    { title: "GATE 2027 Mechanical syllabus", cat: "GATE Prep", href: "./gate.html#me", keys: "mechanical me gate 2027 iitm syllabus" },
+    { title: "GATE 2027 Electrical syllabus", cat: "GATE Prep", href: "./gate.html#ee", keys: "electrical ee gate 2027 iitm syllabus" },
+    { title: "GATE 2027 previous year papers (2007–2026)", cat: "GATE Prep", href: "./gate.html#papers", keys: "pyq previous year question papers answer key pdf 2027 iitm mock" },
+    { title: "GATE 2027 formulas and short notes (PDF)", cat: "GATE Prep", href: "./gate.html#notes", keys: "formulas notes revision pdf download 2027" },
     { title: "Project Blueprints (ECE, CSE, EEE, MECH)", cat: "Projects", href: "./projects.html", keys: "project blueprints minor major ece cse eee mech fpga risc-v lsm-tree foc" },
     { title: "Debug the Trap Arena (C/C++, Bitwise & ECE)", cat: "Debug Arena", href: "./debug.html", keys: "debug trap pointers bitwise memory padding endianness op-amp hold time cmos" }
   ];

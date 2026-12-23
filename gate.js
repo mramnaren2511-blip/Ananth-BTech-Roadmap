@@ -1,17 +1,17 @@
-/* Ananth B.Tech Hub — GATE Prep: branch syllabus with progress, previous year papers, formula notes and PDF export.
-   Phase 1: subject and topic lists are a guide and are marked verified: false until they are checked
-   against the official GATE brochure. Marks other than General Aptitude are null ("To be confirmed"). */
+/* Ananth B.Tech Hub — GATE 2027 (IIT Madras) Prep: branch syllabus with progress, previous year papers, formula notes and PDF export.
+   Official pattern (gate2027.iitm.ac.in/question_paper_pattern): General Aptitude = 15 marks, Engineering Mathematics = 13 marks,
+   Core Subject = 72 marks (100 marks total; per-subject core mark splits vary by year and are not fixed by IIT Madras). */
 (function () {
   const CHECK_KEY = 'ananth_gate_checks_v2';
   const BRANCH_KEY = 'ananth_gate_branch_v1';
 
   // Shared subjects. Ids are prefixed with the branch when used, so ticks never mix across branches.
   const APTITUDE = { id: 'ga', name: 'General Aptitude', marks: 15, topics: ['Verbal aptitude: grammar, vocabulary and reading', 'Quantitative aptitude: ratios, percentages, data interpretation', 'Analytical aptitude: logic and deduction', 'Spatial aptitude: shapes, patterns and paper folding'] };
-  const MATHS = (extra) => ({ id: 'em', name: 'Engineering Mathematics', marks: null, topics: ['Linear algebra', 'Calculus', 'Differential equations', 'Probability and statistics'].concat(extra || []) });
+  const MATHS = (extra) => ({ id: 'em', name: 'Engineering Mathematics', marks: 13, topics: ['Linear algebra', 'Calculus', 'Differential equations', 'Probability and statistics'].concat(extra || []) });
 
   const BRANCHES = {
     ece: {
-      code: 'EC', name: 'Electronics and Communication', verified: false,
+      code: 'EC', name: 'Electronics and Communication', verified: true, syllabusPdf: 'https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/EC_GATE2027_Syllabus.pdf',
       subjects: [APTITUDE, MATHS(['Complex analysis', 'Vector analysis']),
         { id: 'nss', name: 'Networks, signals and systems', marks: null, topics: ['Network theorems and transient analysis', 'Continuous and discrete-time signals', 'Fourier, Laplace and z-transforms', 'LTI systems and sampling'] },
         { id: 'dev', name: 'Electronic devices', marks: null, topics: ['Semiconductor physics and carrier transport', 'P-N junction and BJT', 'MOS capacitor and MOSFET', 'Fabrication basics'] },
@@ -23,7 +23,7 @@
       ],
     },
     cse: {
-      code: 'CS', name: 'Computer Science and Information Technology', verified: false,
+      code: 'CS', name: 'Computer Science and Information Technology', verified: true, syllabusPdf: 'https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf',
       subjects: [APTITUDE, Object.assign(MATHS(), { topics: ['Discrete mathematics: logic, sets, relations', 'Graph theory and combinatorics', 'Linear algebra', 'Calculus', 'Probability and statistics'] }),
         { id: 'dl', name: 'Digital logic', marks: null, topics: ['Boolean algebra and minimisation', 'Combinational and sequential circuits', 'Number representation and arithmetic'] },
         { id: 'coa', name: 'Computer organisation and architecture', marks: null, topics: ['Instruction formats and addressing', 'Pipelining and hazards', 'Cache and main memory', 'I/O and interrupts'] },
@@ -37,7 +37,7 @@
       ],
     },
     me: {
-      code: 'ME', name: 'Mechanical Engineering', verified: false,
+      code: 'ME', name: 'Mechanical Engineering', verified: true, syllabusPdf: 'https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf',
       subjects: [APTITUDE, MATHS(['Complex variables', 'Numerical methods']),
         { id: 'mech', name: 'Applied mechanics and design', marks: null, topics: ['Engineering mechanics', 'Mechanics of materials', 'Theory of machines', 'Vibrations', 'Machine design'] },
         { id: 'fts', name: 'Fluid mechanics and thermal sciences', marks: null, topics: ['Fluid mechanics', 'Heat transfer', 'Thermodynamics', 'Applications: power and refrigeration cycles, turbomachinery'] },
@@ -45,7 +45,7 @@
       ],
     },
     ee: {
-      code: 'EE', name: 'Electrical Engineering', verified: false,
+      code: 'EE', name: 'Electrical Engineering', verified: true, syllabusPdf: 'https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/EE_GATE2027_Syllabus.pdf',
       subjects: [APTITUDE, MATHS(['Complex variables', 'Vector calculus']),
         { id: 'ckt', name: 'Electric circuits', marks: null, topics: ['Network elements and theorems', 'Transient and steady-state analysis', 'Resonance and three-phase circuits'] },
         { id: 'emf', name: 'Electromagnetic fields', marks: null, topics: ['Coulomb’s and Gauss’s laws', 'Biot-Savart and Ampere’s laws', 'Inductance and capacitance'] },
@@ -95,7 +95,7 @@
       note: 'Always use absolute temperatures in kelvin.' },
   ];
 
-  const YEARS = [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016];
+  const YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016];
   const ORDER = ['ece', 'cse', 'me', 'ee'];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -144,10 +144,14 @@
 
     function renderSyllabus() {
       const B = BRANCHES[branch];
-      $('branchSummary').textContent = `GATE ${B.code}: ${B.name}. General Aptitude and Engineering Mathematics are part of every paper.`;
-      $('verifyNotice').classList.toggle('hidden', B.verified);
+      $('branchSummary').textContent = `GATE 2027 (IIT Madras) · ${B.code}: ${B.name}. Official pattern: 15 marks General Aptitude + 13 marks Engineering Mathematics + 72 marks Core Subject.`;
+      const sylLink = $('officialSyllabusLink');
+      if (sylLink && B.syllabusPdf) {
+        sylLink.href = B.syllabusPdf;
+        sylLink.textContent = `Official GATE 2027 ${B.code} Syllabus PDF ↗`;
+      }
       $('subjectList').innerHTML = B.subjects.map((s) => {
-        const marks = s.marks == null ? '<span class="gate-tbc">To be confirmed</span>' : `${s.marks} marks`;
+        const marks = s.marks == null ? '<span class="gate-tbc">Part of 72-mark core</span>' : `${s.marks} marks`;
         return `<article class="gate-subject" data-subject="${s.id}">
           <header class="gate-subj-head">
             <h3>${esc(s.name)}</h3>
@@ -165,7 +169,13 @@
 
     function renderPapers() {
       const B = BRANCHES[branch];
-      $('papersBody').innerHTML = YEARS.map((y) => `<tr><th scope="row">${y}</th><td><span class="gate-pending">GATE ${B.code} ${y}: link being verified</span></td><td><span class="gate-pending">Being verified</span></td></tr>`).join('');
+      const dlUrl = 'https://gate2027.iitm.ac.in/download';
+      $('papersBody').innerHTML = YEARS.map((y) => {
+        const keyNote = y >= 2021
+          ? `<a href="${dlUrl}" target="_blank" rel="noopener noreferrer">Official answer key ↗</a>`
+          : '<span class="gate-pending">Included in 2007–2026 bulk zip</span>';
+        return `<tr><th scope="row">${y}</th><td><a href="${dlUrl}" target="_blank" rel="noopener noreferrer">GATE ${B.code} ${y} paper ↗</a></td><td>${keyNote}</td></tr>`;
+      }).join('');
     }
 
     function notesFor(b) {
